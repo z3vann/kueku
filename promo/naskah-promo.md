@@ -50,3 +50,9 @@ mengikuti data produser pada database demo.
 
 > Video ini dibuat khusus untuk promosi. Aplikasi aslinya tetap berupa
 > project PHP + MySQL seperti dijelaskan pada README utama.
+
+## QR & Barcode
+
+- QR code (error correction H) muncul di adegan penutup dan di cover, mengarah ke
+  https://github.com/z3vann/kueku dan sudah diuji terbaca decoder OpenCV.
+- Kotak paket di adegan pembayaran diberi strip barcode dekoratif.

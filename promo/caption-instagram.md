@@ -35,3 +35,8 @@ Pesan kue tradisionalmu sekarang di KueKu! 🛒
 - Video sudah punya teks di layar, jadi tidak wajib mengaktifkan auto-caption.
 - Area bawah dan kanan sudah diberi ruang aman untuk UI Instagram.
 - Audio: narasi pria Bahasa Indonesia + musik & efek suara sintetis (bebas klaim).
+
+## QR
+
+QR di akhir video dan di cover mengarah ke repo project:
+https://github.com/z3vann/kueku

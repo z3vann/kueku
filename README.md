@@ -283,3 +283,4 @@ Alur cerita: kenalan KueKu - katalog kue rumahan - pilih/keranjang/voucher/check
 
 Video memakai palet warna dan data produk dari project ini (Kue Lapis
 Rp25.000, Klepon Rp16.000, Kue Nastar Rp35.000, voucher `KUEKU10`).
+QR code di akhir video dan di cover mengarah ke https://github.com/z3vann/kueku.
