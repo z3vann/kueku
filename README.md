@@ -262,3 +262,24 @@ Untuk demo di konsol browser: `KueKu.algorithms.mergeSort(KueKu.products, (a,b)=
 
 File baru: `reviews.sql`, `api/reviews.php`, `js/reviews.js`.
 Jika database sudah pernah di-import, cukup jalankan `reviews.sql` sekali.
+
+---
+
+## 10. Video Promosi Instagram
+
+Folder `promo/` berisi video kartun 1 menit (1080x1920, 30 fps) dengan
+narasi pria Bahasa Indonesia untuk Instagram Reels.
+
+| Berkas | Isi |
+|---|---|
+| `promo/kueku-promo.mp4` | Video final 60 detik, H.264 + AAC |
+| `promo/cover-instagram.jpg` | Cover/thumbnail 1080x1920 |
+| `promo/naskah-promo.md` | Naskah narasi + timeline adegan |
+| `promo/caption-instagram.md` | Caption & hashtag siap tempel |
+
+Alur cerita: kenalan KueKu - katalog kue rumahan - pilih/keranjang/voucher/checkout
+- pembayaran & ongkir gratis - rating + voucher hadiah - dashboard penjual
+- ajakan pesan sekarang.
+
+Video memakai palet warna dan data produk dari project ini (Kue Lapis
+Rp25.000, Klepon Rp16.000, Kue Nastar Rp35.000, voucher `KUEKU10`).
