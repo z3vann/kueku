@@ -2,41 +2,40 @@
 
 **Video:** `promo/kueku-promo.mp4` · 1080x1920 (9:16) · 60 detik · 30 fps
 **Cover:** `promo/cover-instagram.jpg`
+**QR:** `https://github.com/z3vann/kueku`
 
-## Caption siap tempel
+## Rekomendasi caption (siap tempel)
 
 ```
-Kue tradisional, rasa juara! 🥮✨
+Kue lapis, klepon, nastar… siapa yang bisa nolak? 🥮
 
-Kenalin KueKu — marketplace kue tradisional yang menghubungkan kamu langsung dengan produser rumahan asli Indonesia. Kue lapis, klepon, nastar, sampai bolu gulung, semua ada.
+Kenalin KueKu — marketplace kue tradisional yang nyambungin kamu langsung ke produser rumahan asli Indonesia. Bukan kue pabrik, bukan rasa freezer.
 
-Cara belanjanya gampang:
-• Pilih kue favorit, masukin keranjang
-• Pakai voucher KUEKU10, checkout sekali
-• Pesanan otomatis dipecah per penjual
+Belanja gampang:
+• Pilih kue favorit
+• Masukin keranjang, pakai voucher KUEKU10
+• Checkout sekali, pesanan otomatis dipecah per penjual
 • Gratis ongkir tiap toko (min. 3 item)
-• Kasih rating + foto, dapat voucher hadiah
 
-Buat yang jualan, ada dashboard lengkap buat atur produk dan pesanan.
+Udah nyoba? Kasih rating bintang + foto, langsung dapat voucher hadiah. Penjual juga punya dashboard buat atur produk dan pesanan.
 
-Pesan kue tradisionalmu sekarang di KueKu! 🛒
+Scan QR di akhir video buat lihat project-nya di GitHub.
+
+#KueKu #KueTradisional #JajananPasar #KueLapis #Klepon #KueNastar #KulinerIndonesia #UMKMIndonesia #FoodieIndonesia #RekomendasiKue
 ```
 
-## Hashtag
+## Versi pendek (portfolio / tugas kampus)
 
 ```
-#KueKu #KueTradisional #KueLapis #Klepon #KueNastar #JajananPasar #KulinerIndonesia #UMKMIndonesia #MarketplaceKue #KueNusantara #FoodieIndonesia #RekomendasiKue
+KueKu — marketplace kue tradisional. Dari kue lapis sampai nastar, langsung dari produser rumahan. Checkout sekali, pesanan dipecah otomatis per penjual, ongkir gratis, rating + voucher hadiah. Scan QR di akhir video buat lihat source code-nya.
 ```
 
 ## Catatan upload
 
-- Unggah sebagai **Reels** (9:16) supaya tidak terpotong.
-- Gunakan `cover-instagram.jpg` sebagai cover/thumbnail.
-- Video sudah punya teks di layar, jadi tidak wajib mengaktifkan auto-caption.
-- Area bawah dan kanan sudah diberi ruang aman untuk UI Instagram.
-- Audio: narasi pria Bahasa Indonesia + musik & efek suara sintetis (bebas klaim).
-
-## QR
-
-QR di akhir video dan di cover mengarah ke repo project:
-https://github.com/z3vann/kueku
+- Baris pertama = hook. Pastikan 125 karakter pertama sudah bikin orang berhenti scroll.
+- Hashtag 8–12 saja; sisanya taruh di komentar pertama kalau mau lebih banyak.
+- Cover pakai `cover-instagram.jpg` (sudah ada QR ke GitHub).
+- Alt text: "Video kartun promosi KueKu, marketplace kue tradisional dengan kue lapis, klepon, dan nastar."
+- Unggah sebagai **Reels** 9:16. Area bawah/kanan video sudah aman dari UI Instagram.
+- QR di akhir video dan di cover mengarah ke `https://github.com/z3vann/kueku`.
+- Musik & narasi sintetis, tidak kena klaim hak cipta.
