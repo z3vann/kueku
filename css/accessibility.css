@@ -1,0 +1,202 @@
+/* ============================================================
+   KueKu — accessibility.css | Skip link, fokus keyboard, kontras,
+   panel tersembunyi, reduced-motion & utilitas aksesibilitas
+   (dimuat terakhir — menimpa aturan sebelumnya bila perlu)
+   ============================================================ */
+
+/* ---------- UTILITAS ---------- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- SKIP LINK ---------- */
+.skip-link {
+    position: fixed;
+    top: -120px;
+    left: 1rem;
+    z-index: 3000;
+    background: var(--red-deep);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.8rem 1.4rem;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ---------- FOKUS KEYBOARD (cincin dwi-warna: terlihat di latar
+   terang, gelap, maupun merah) ---------- */
+:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 0;
+    box-shadow: 0 0 0 5px var(--ink);
+    border-radius: 4px;
+}
+
+/* Fokus programatik pada landmark utama tidak perlu cincin besar */
+#main:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* ---------- PANEL TERSEMBUNYI: jangan bisa di-tab saat tertutup ---------- */
+.search-bar {
+    visibility: hidden;
+    transition: max-height 0.4s ease, visibility 0.4s;
+}
+
+.search-bar.open {
+    visibility: visible;
+}
+
+.cart-sidebar {
+    visibility: hidden;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
+}
+
+.cart-sidebar.open {
+    visibility: visible;
+}
+
+/* ---------- HORMATI prefers-reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ---------- KONTRAS TEKS (WCAG AA) ---------- */
+/* Navigasi aktif/hover: putih solid di atas header merah (≈5,1:1) */
+.nav-menu a.active,
+.nav-menu a:hover {
+    color: var(--white);
+}
+
+.nav-menu a.active::after {
+    background: var(--gold-light);
+}
+
+/* Tombol Masuk: kuning hangat + teks merah tua (≈4,8:1), selaras tema */
+.masuk-btn {
+    background: var(--gold-light);
+    color: var(--red-deep);
+}
+
+.masuk-btn:hover {
+    background: var(--gold-bg);
+    color: var(--red-deep);
+    box-shadow: 0 4px 12px rgba(232, 195, 100, 0.4);
+}
+
+/* Kredit hero cukup terbaca (≈4,5:1) */
+.hero-credit {
+    opacity: 0.85;
+}
+
+/* Footer: tautan & baris bawah cukup terang di latar gelap */
+.footer-col a {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-col a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    color: rgba(255, 255, 255, 0.62);
+}
+
+/* Rating produk: emas tua untuk teks (≈5,4:1), ikon bintang emas (≈4:1) */
+.product-rating {
+    color: #8a6410;
+}
+
+.product-rating i {
+    color: #A07A20;
+}
+
+/* Produser pada kartu produk: opasitas penuh supaya lolos kontras */
+.product-producer {
+    opacity: 1;
+}
+
+.cart-sidebar .cart-header #cartTitle {
+    color: #fff !important;
+}
+
+/* ---------- KARTU PRODUK: elemen interaktif valid & keyboard-ready ---------- */
+button.product-image {
+    display: flex;
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.product-title-btn {
+    display: block;
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* ---------- KARTU ROLE PENDAFTARAN (judul di dalam tombol) ---------- */
+.role-card .role-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--red-deep);
+    margin-bottom: 0.3rem;
+}
+
+/* ---------- FOTO PRODUK: jangan dibacakan berulang ---------- */
+.product-photo,
+.detail-photo,
+.producer-photo,
+.cart-photo,
+.order-photo,
+.history-photo,
+.table-photo,
+.role-icon,
+.empty-icon,
+.stat-number {
+    user-select: none;
+}
+
+.product-photo,
+.detail-photo,
+.producer-photo,
+.cart-photo,
+.order-photo,
+.history-photo,
+.table-photo {
+    pointer-events: none;
+}

@@ -1,0 +1,592 @@
+/* ============================================================
+   KueKu — pages.css | Halaman terpisah (panduan, dashboard)
+   ============================================================ */
+
+.page-main {
+    background: var(--white-cream);
+    min-height: calc(100vh - 140px);
+    padding: 2.5rem 0 4rem;
+}
+
+.page-narrow {
+    max-width: 900px;
+}
+
+.page-head {
+    margin-bottom: 2rem;
+}
+
+.page-block {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.page-block-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--ink);
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.steps-page {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.steps-page .step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.15rem 1.2rem;
+}
+
+.steps-page .step-number {
+    flex-shrink: 0;
+    margin-bottom: 0;
+}
+
+.info-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.info-item h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.info-item h3 i {
+    color: var(--red);
+    width: 1.2rem;
+    text-align: center;
+}
+
+.info-item p {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    padding-left: 1.7rem;
+}
+
+.page-back {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+/* ---------- DASHBOARD PENJUAL (halaman penuh) ---------- */
+.dash-page {
+    background: var(--white-cream);
+    min-height: calc(100vh - 140px);
+    padding: 2rem 0 4rem;
+}
+
+.dash-page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.dash-page-head h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+}
+
+.dash-page-head p {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+}
+
+.dash-page > .container {
+    max-width: 1180px;
+}
+
+.dash-page-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.dash-panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+    margin-bottom: 1.1rem;
+    box-shadow: 0 8px 24px rgba(58, 39, 28, 0.045);
+}
+
+.dash-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+}
+
+.dash-panel-head h2 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--ink);
+}
+
+.dash-empty {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    padding: 1rem 0;
+}
+
+.dash-login-box {
+    max-width: 420px;
+    margin: 3rem auto;
+    text-align: left;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+}
+
+.dash-login-box h1 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+}
+
+.dash-login-box p {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    margin-bottom: 1.2rem;
+}
+
+.dash-login-box .btn {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.dash-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    max-width: 760px;
+    margin: 2rem auto;
+    padding: 1.4rem;
+    background: var(--white);
+    border: 1px solid var(--red-lightest);
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px rgba(58, 39, 28, 0.045);
+}
+
+.dash-error-icon {
+    display: grid;
+    flex: 0 0 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--red-bg);
+    color: var(--red);
+    font-size: 1.15rem;
+}
+
+.dash-error-content h2 {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    margin: 0 0 0.4rem;
+}
+
+.dash-error-content p {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin: 0 0 0.8rem;
+}
+
+.dash-error-content .dash-error-note {
+    margin-top: -0.3rem;
+}
+
+.dash-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.25rem;
+}
+
+.dash-stat {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+    padding: 1rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: 0 5px 16px rgba(58, 39, 28, 0.035);
+}
+
+.dash-stat-icon {
+    display: grid;
+    flex: 0 0 2.6rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    place-items: center;
+    color: var(--red);
+    background: var(--red-bg);
+    border-radius: 0.75rem;
+}
+
+.dash-stat-value {
+    min-width: 0;
+}
+
+.dash-stat-num {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.dash-stat-label {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+}
+
+.dash-table {
+    min-width: 680px;
+}
+
+.dash-table th {
+    white-space: nowrap;
+}
+
+.dash-table tbody tr:hover {
+    background: var(--white-cream);
+}
+
+@media (max-width: 640px) {
+    .page-block {
+        padding: 1.15rem;
+    }
+
+    .dash-page {
+        padding: 1.25rem 0 3rem;
+    }
+
+    .dash-page-head {
+        flex-direction: column;
+    }
+
+    .dash-page-actions {
+        width: 100%;
+    }
+
+    .dash-page-actions .btn {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .dash-panel {
+        padding: 1rem;
+    }
+
+    .dash-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+    }
+
+    .dash-stat {
+        gap: 0.6rem;
+        padding: 0.8rem 0.65rem;
+    }
+
+    .dash-stat-icon {
+        flex-basis: 2.25rem;
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+
+    .dash-stat-num {
+        font-size: 0.95rem;
+    }
+
+    .dash-error {
+        margin: 1.25rem auto;
+        padding: 1rem;
+    }
+}
+
+/* Nav aktif di halaman turunan */
+.site-header .nav-menu a[aria-current="page"] {
+    color: var(--gold-light);
+    font-weight: 700;
+}
+
+.site-header .nav-menu a[aria-current="page"]::after {
+    background: var(--gold-light);
+    height: 2px;
+}
+
+.site-header .btn-white {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.site-header .btn-white:hover {
+    background: rgba(255, 255, 255, 0.24);
+    color: var(--white);
+}
+
+/* ============================================================
+   DASHBOARD PENJUAL — HERO, STAT VARIANT, TOOLBAR, TAB
+   ============================================================ */
+
+.dash-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--red-deep), var(--red) 55%, var(--red-light));
+    border-radius: var(--radius-md);
+    box-shadow: 0 14px 34px rgba(142, 47, 34, 0.2);
+}
+
+.dash-hero::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.dash-hero-main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dash-hero-avatar {
+    display: grid;
+    width: 3.4rem;
+    height: 3.4rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.dash-hero-eyebrow {
+    font-size: 0.8rem;
+    opacity: 0.82;
+}
+
+.dash-hero-text h2 {
+    margin: 0.1rem 0 0.2rem;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+}
+
+.dash-hero-text p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.82rem;
+}
+
+.dash-hero-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dash-hero-actions .btn-primary {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--red-deep);
+}
+
+.dash-hero-actions .btn-primary:hover {
+    border-color: var(--gold-light);
+    background: var(--gold-light);
+    color: var(--red-deep);
+}
+
+.dash-hero-actions .btn-outline {
+    border-color: rgba(255, 255, 255, 0.55);
+    color: var(--white);
+}
+
+.dash-hero-actions .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+}
+
+/* Stat variant */
+.dash-stat.is-info .dash-stat-icon {
+    background: rgba(59, 130, 246, 0.12);
+    color: #2563eb;
+}
+
+.dash-stat.is-revenue .dash-stat-icon {
+    background: rgba(22, 163, 74, 0.12);
+    color: #15803d;
+}
+
+.dash-stat.is-warning {
+    border-color: rgba(217, 164, 65, 0.45);
+}
+
+.dash-stat.is-warning .dash-stat-icon {
+    background: rgba(217, 164, 65, 0.18);
+    color: #b45309;
+}
+
+/* Toolbar cari/filter */
+.dash-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+}
+
+.dash-search {
+    flex: 1 1 220px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white-cream);
+}
+
+.dash-search i {
+    color: var(--ink-soft);
+}
+
+.dash-search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    color: var(--ink);
+}
+
+.dash-filter {
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white-cream);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+/* Tab status pesanan */
+.dash-tabs {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.9rem;
+}
+
+.dash-tab {
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white-cream);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.dash-tab:hover {
+    border-color: var(--red-light);
+    color: var(--red-deep);
+}
+
+.dash-tab.active {
+    border-color: var(--red);
+    background: var(--red);
+    color: var(--white);
+}
+
+.dash-product-empty {
+    text-align: center;
+}
+
+.dash-product-empty .btn {
+    margin-top: 0.5rem;
+}
+
+[data-product-row][hidden],
+[data-order-row][hidden] {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .dash-hero {
+        padding: 1.1rem;
+    }
+
+    .dash-hero-avatar {
+        width: 2.8rem;
+        height: 2.8rem;
+        font-size: 1rem;
+    }
+
+    .dash-hero-actions {
+        width: 100%;
+    }
+
+    .dash-hero-actions .btn {
+        flex: 1;
+        justify-content: center;
+    }
+}

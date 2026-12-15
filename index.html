@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KueKu — Marketplace Kue Tradisional</title>
+    <meta name="description" content="KueKu marketplace untuk kue tradisional khas Indonesia — gratis ongkir per toko min. 3 item, voucher diskon, dan pembayaran aman." />
+    <meta name="theme-color" content="#A33D29" />
+    <meta property="og:title" content="KueKu — Marketplace Kue Tradisional" />
+    <meta property="og:description" content="Beli kue tradisional khas Indonesia langsung dari produsen rumahan. Gratis ongkir per toko min. 3 item, voucher diskon, dan pembayaran aman." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23B4462F'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia' font-size='28' font-weight='700' fill='%23FAF6EC'%3EKK%3C/text%3E%3C/svg%3E" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Styles (urutan cascade: base → layout → components → polish → marketing → motion → widgets → accessibility → refine) -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/polish.css" />
+    <link rel="stylesheet" href="css/marketing.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+    <link rel="stylesheet" href="css/widgets.css" />
+    <link rel="stylesheet" href="css/accessibility.css?v=cart-title-contrast-2" />
+    <link rel="stylesheet" href="css/refine.css?v=2026-01" />
+</head>
+<body>
+    <!-- SKIP LINK (aksesibilitas: lompat langsung ke konten utama) -->
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+    <noscript>
+        <div class="noscript-banner" role="alert">
+            Katalog dan keranjang butuh JavaScript. Aktifkan JavaScript di browser, lalu muat ulang halaman.
+        </div>
+    </noscript>
+
+    <!-- PROMO BAR -->
+    <div class="promo-bar" role="region" aria-label="Promo berjalan">
+        <div class="container promo-bar-inner">
+            <span class="promo-bar-track" id="promoBarTrack" aria-live="off">
+                <span class="promo-bar-item"><i class="fas fa-truck" aria-hidden="true"></i> Gratis ongkir per toko min. 3 item</span>
+                <span class="promo-bar-item"><i class="fas fa-ticket-alt" aria-hidden="true"></i> Promo khusus — hubungi kami</span>
+                <span class="promo-bar-item"><i class="fas fa-money-bill-wave" aria-hidden="true"></i> COD tersedia</span>
+                <span class="promo-bar-item"><i class="fas fa-mug-hot" aria-hidden="true"></i> Diproduksi harian</span>
+            </span>
+            <a href="panduan.html" class="promo-bar-link">Panduan Belanja <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header" id="header">
+        <div class="container header-container">
+            <a href="#home" class="logo" aria-label="KueKu — beranda">
+                <span class="logo-icon" aria-hidden="true">KK</span>
+                <span class="logo-text">KueKu</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+                <a href="#home">Beranda</a>
+                <a href="#products">Produk</a>
+                <a href="#promo">Promo</a>
+                <a href="#producers">Produser</a>
+                <a href="#testimoni">Testimoni</a>
+                <a href="panduan.html">Panduan</a>
+                <a href="#contact">Kontak</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="icon-btn" id="searchToggle" aria-label="Buka pencarian" aria-expanded="false" aria-controls="searchBar">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="icon-btn" id="wishlistToggle" aria-label="Tampilkan produk favorit">
+                    <i class="fas fa-heart" aria-hidden="true"></i>
+                    <span class="cart-badge" id="wishlistCount" aria-hidden="true">0</span>
+                </button>
+                <button type="button" class="icon-btn cart-btn" id="cartToggle" aria-label="Buka keranjang belanja" aria-expanded="false" aria-controls="cartSidebar">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-badge" id="cartCount" aria-hidden="true">0</span>
+                </button>
+                <button type="button" class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scroll Progress -->
+        <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+        <!-- Search Bar -->
+        <div class="search-bar" id="searchBar">
+            <div class="container">
+                <div class="search-wrapper" role="search">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <label class="sr-only" for="searchInput">Cari produk kue tradisional</label>
+                    <input type="text" id="searchInput" placeholder="Cari kue tradisional favoritmu..." autocomplete="off" spellcheck="false" enterkeyhint="search" />
+                    <button type="button" id="searchBtn" class="btn btn-primary">Cari</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <!-- HERO -->
+        <section class="hero" id="home" aria-labelledby="heroTitle">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge"><i class="fas fa-truck" aria-hidden="true"></i> Gratis ongkir per toko min. 3 item</span>
+                    <h1 class="hero-title" id="heroTitle">
+                        Kue tradisional,<br />
+                        langsung dari dapur produsen
+                    </h1>
+                    <p class="hero-description">
+                        Beli kue khas Indonesia — rasa autentik, kemasan praktis,
+                        pesan lewat HP tanpa ribet.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#products" class="btn btn-primary scroll-link">
+                            <i class="fas fa-store" aria-hidden="true"></i> Lihat Produk
+                        </a>
+                        <a href="#promo" class="btn btn-outline scroll-link">
+                            <i class="fas fa-percent" aria-hidden="true"></i> Lihat Promo
+                        </a>
+                    </div>
+                    <ul class="hero-trust">
+                        <li><i class="fas fa-star" aria-hidden="true"></i> Rating <strong>4,9/5</strong></li>
+                        <li><i class="fas fa-truck-fast" aria-hidden="true"></i> Gratis ongkir</li>
+                        <li><i class="fas fa-shield-halved" aria-hidden="true"></i> Bayar aman</li>
+                        <li><i class="fas fa-rotate-left" aria-hidden="true"></i> Produk diganti bila rusak</li>
+                    </ul>
+                </div>
+                <div class="hero-visual">
+                    <div class="kue-illustration">
+                        <svg viewBox="0 0 300 280" fill="none" aria-hidden="true" focusable="false">
+                            <ellipse cx="150" cy="250" rx="110" ry="18" fill="#B4462F" opacity="0.18" />
+                            <rect x="55" y="192" width="190" height="38" rx="12" fill="#8A3524" />
+                            <rect x="62" y="156" width="176" height="38" rx="12" fill="#FAF6EC" />
+                            <rect x="69" y="120" width="162" height="38" rx="12" fill="#D9A441" />
+                            <rect x="76" y="84" width="148" height="38" rx="12" fill="#B4462F" />
+                            <rect x="85" y="50" width="130" height="36" rx="12" fill="#FAF6EC" />
+                            <circle cx="115" cy="68" r="3" fill="#8A3524" />
+                            <circle cx="150" cy="62" r="3" fill="#8A3524" />
+                            <circle cx="185" cy="68" r="3" fill="#8A3524" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEUNGGULAN -->
+        <section class="features" id="keunggulan" aria-labelledby="featuresTitle">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Kenapa belanja di sini</span>
+                    <h2 class="section-title" id="featuresTitle">Keunggulan KueKu</h2>
+                    <p class="section-desc">Alasan pembeli kembali memesan lewat KueKu.</p>
+                </div>
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <span class="feature-icon"><i class="fas fa-mortar-pestle" aria-hidden="true"></i></span>
+                        <h3>Resep Turun-temurun</h3>
+                        <p>Setiap kue dibuat mengikuti resep keluarga yang diwariskan lintas generasi.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon"><i class="fas fa-leaf" aria-hidden="true"></i></span>
+                        <h3>Bahan Pilihan</h3>
+                        <p>Tepung, gula, dan santan segar dari pemasok terpercaya — tanpa pemanis buatan berlebih.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon"><i class="fas fa-fire-burner" aria-hidden="true"></i></span>
+                        <h3>Diproduksi Harian</h3>
+                        <p>Kue dikirim di hari yang sama setelah dibuat, jadi tetap lembut dan segar.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon"><i class="fas fa-box-open" aria-hidden="true"></i></span>
+                        <h3>Kemasan Aman</h3>
+                        <p>Box food-grade dan penyangga khusus supaya kue basah tidak penyok di perjalanan.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon"><i class="fas fa-truck-fast" aria-hidden="true"></i></span>
+                        <h3>Gratis Ongkir</h3>
+                        <p>Belanja minimal 3 item dari toko yang sama langsung dapat gratis ongkos kirim area Jabodetabek.</p>
+                    </article>
+                    <article class="feature-card">
+                        <span class="feature-icon"><i class="fas fa-wallet" aria-hidden="true"></i></span>
+                        <h3>Bayar Fleksibel</h3>
+                        <p>Transfer bank, e-wallet, QRIS, sampai COD — semuanya tersedia dalam satu checkout.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="products" id="products" aria-labelledby="productsTitle">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Produk</span>
+                    <h2 class="section-title" id="productsTitle">Kue Tradisional</h2>
+                    <p class="section-desc">Dari produsen rumahan terpercaya.</p>
+                </div>
+
+                <div class="filter-tabs" id="filterTabs" role="group" aria-label="Filter kategori produk">
+                    <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">Semua</button>
+                    <button type="button" class="filter-tab" data-filter="basah" aria-pressed="false">Kue Basah</button>
+                    <button type="button" class="filter-tab" data-filter="kering" aria-pressed="false">Kue Kering</button>
+                    <button type="button" class="filter-tab" data-filter="goreng" aria-pressed="false">Kue Goreng</button>
+                    <button type="button" class="filter-tab" data-filter="favorit" aria-pressed="false"><i class="fas fa-heart" aria-hidden="true"></i> Favorit</button>
+                </div>
+
+                <div class="products-toolbar">
+                    <span class="result-count" id="resultCount" aria-live="polite"></span>
+                    <div class="sort-control">
+                        <label for="sortSelect"><i class="fas fa-arrow-down-wide-short" aria-hidden="true"></i> Urutkan</label>
+                        <select id="sortSelect">
+                            <option value="default">Urutan asli</option>
+                            <option value="price-asc">Harga terendah</option>
+                            <option value="price-desc">Harga tertinggi</option>
+                            <option value="rating">Rating tertinggi</option>
+                            <option value="sold">Paling laris</option>
+                            <option value="name">Nama (A–Z)</option>
+                        </select>
+                        <span class="sort-algorithm" id="sortAlgorithm" aria-live="polite"></span>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid"></div>
+
+                <!-- REKOMENDASI -->
+                <div class="recommend-block" id="recommendBlock">
+                    <div class="recommend-head">
+                        <div class="recommend-head-text">
+                            <span class="recommend-tag"><i class="fas fa-star" aria-hidden="true"></i> Paling Laris</span>
+                            <h3 class="recommend-title" id="recommendTitle">Rekomendasi Produk</h3>
+                            <p class="recommend-desc" id="recommendReason">Diurutkan dari rating, penjualan, dan stok tersedia.</p>
+                        </div>
+                        <button type="button" class="recommend-refresh" id="recommendRefreshBtn">
+                            <i class="fas fa-arrows-rotate" aria-hidden="true"></i> Segarkan
+                        </button>
+                    </div>
+                    <div class="products-grid recommend-grid" id="recommendGrid" aria-labelledby="recommendTitle"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROMO -->
+        <section class="promo" id="promo" aria-labelledby="promoTitle">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Promo</span>
+                    <h2 class="section-title" id="promoTitle">Penawaran</h2>
+                    <p class="section-desc">Gratis ongkir per toko min. 3 item. Kode potongan dibagikan langsung ke pelanggan lewat WhatsApp — tidak ditampilkan di halaman.</p>
+                </div>
+
+                <div class="promo-highlights">
+                    <article class="promo-ticket is-featured">
+                        <div class="ticket-stub">
+                            <span class="ticket-big">Rp0</span>
+                            <span class="ticket-unit">ongkir</span>
+                        </div>
+                        <div class="ticket-body">
+                            <h3>Gratis Ongkir</h3>
+                            <p>Minimal 3 item dari toko yang sama, ongkir langsung Rp0 se-Jabodetabek.</p>
+                            <span class="ticket-serial">No. 001 · tiap hari</span>
+                        </div>
+                    </article>
+                    <article class="promo-ticket">
+                        <div class="ticket-stub">
+                            <span class="ticket-big">%</span>
+                            <span class="ticket-unit">diskon</span>
+                        </div>
+                        <div class="ticket-body">
+                            <h3>Potongan Harga</h3>
+                            <p>Tanyakan kode promo ke kami saat pesan lewat WhatsApp.</p>
+                            <span class="ticket-serial">No. 002 · via chat</span>
+                        </div>
+                    </article>
+                    <article class="promo-ticket">
+                        <div class="ticket-stub">
+                            <span class="ticket-big">10+</span>
+                            <span class="ticket-unit">box</span>
+                        </div>
+                        <div class="ticket-body">
+                            <h3>Harga Reseller</h3>
+                            <p>Khusus grosir dan pesanan acara — harga beda, chat dulu ya.</p>
+                            <span class="ticket-serial">No. 003 · min. 10 box</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="promo-note">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                    Mau kode promo? Chat kami di
+                    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp +62 812-3456-7890</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCERS -->
+        <section class="producers" id="producers" aria-labelledby="producersTitle">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Produser</span>
+                    <h2 class="section-title" id="producersTitle">Pembuat Kue</h2>
+                    <p class="section-desc">Produsen rumahan dengan resep turun-temurun.</p>
+                </div>
+                <div class="producers-grid" id="producersGrid"></div>
+            </div>
+        </section>
+
+        <!-- TESTIMONI -->
+        <section class="testimonials" id="testimoni" aria-labelledby="testiTitle">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Testimoni</span>
+                    <h2 class="section-title" id="testiTitle">Ulasan Pembeli</h2>
+                    <p class="section-desc">Cerita pelanggan setelah mencoba kue dan layanan kami.</p>
+                </div>
+
+                <div class="testimonial-summary">
+                    <div class="testimonial-score">
+                        <span class="score-number">4,9</span>
+                        <span class="score-stars" aria-hidden="true">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </span>
+                        <span class="score-meta">dari 120+ ulasan pembeli</span>
+                    </div>
+                    <ul class="testimonial-points">
+                        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Pesanan ulang dari pembeli lama</li>
+                        <li><i class="fas fa-check-circle" aria-hidden="true"></i> Kue diganti bila rusak di jalan</li>
+                    </ul>
+                </div>
+
+                <div class="testimonials-grid">
+                    <figure class="testimonial-card">
+                        <div class="testimonial-stars" aria-label="Rating 5 dari 5">
+                            <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+                        </div>
+                        <blockquote>
+                            <p>Pesan klepon buat arisan, sampainya masih hangat dan tidak ada yang penyok. Harga resellernya juga masuk akal.</p>
+                        </blockquote>
+                        <figcaption>
+                            <span class="testimonial-avatar" aria-hidden="true">DP</span>
+                            <span class="testimonial-meta">
+                                <strong>Dewi Pratiwi</strong>
+                                <span>Jakarta Selatan · <i class="fas fa-circle-check" aria-hidden="true"></i> Pembelian terverifikasi</span>
+                            </span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="testimonial-card">
+                        <div class="testimonial-stars" aria-label="Rating 5 dari 5">
+                            <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+                        </div>
+                        <blockquote>
+                            <p>Checkout-nya gampang, tinggal pilih QRIS dan langsung selesai. Status pesanannya jelas dari Diproses sampai Selesai.</p>
+                        </blockquote>
+                        <figcaption>
+                            <span class="testimonial-avatar" aria-hidden="true">SR</span>
+                            <span class="testimonial-meta">
+                                <strong>Siti Rahma</strong>
+                                <span>Bekasi · <i class="fas fa-circle-check" aria-hidden="true"></i> Pembelian terverifikasi</span>
+                            </span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="testimonial-card">
+                        <div class="testimonial-stars" aria-label="Rating 5 dari 5">
+                            <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+                        </div>
+                        <blockquote>
+                            <p>Beli kue kering buat lebaran, kemasannya rapi dan aman. Produsennya responsif waktu ditanya stok.</p>
+                        </blockquote>
+                        <figcaption>
+                            <span class="testimonial-avatar" aria-hidden="true">NL</span>
+                            <span class="testimonial-meta">
+                                <strong>Nadia Lestari</strong>
+                                <span>Depok · <i class="fas fa-circle-check" aria-hidden="true"></i> Pembelian terverifikasi</span>
+                            </span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="testimonial-card">
+                        <div class="testimonial-stars" aria-label="Rating 5 dari 5">
+                            <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+                        </div>
+                        <blockquote>
+                            <p>Suka pilihannya lengkap, dari kue basah sampai gorengan. Gratis ongkirnya berasa banget buat pesanan acara kantor.</p>
+                        </blockquote>
+                        <figcaption>
+                            <span class="testimonial-avatar" aria-hidden="true">AW</span>
+                            <span class="testimonial-meta">
+                                <strong>Ahmad Wijaya</strong>
+                                <span>Tangerang · <i class="fas fa-circle-check" aria-hidden="true"></i> Pembelian terverifikasi</span>
+                            </span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA / NEWSLETTER -->
+        <section class="cta" id="contact" aria-labelledby="ctaTitle">
+            <div class="container cta-container">
+                <div class="cta-content">
+                    <span class="section-tag section-tag-light">Newsletter</span>
+                    <h2 class="cta-title" id="ctaTitle">Info Promo &amp; Kue Baru</h2>
+                    <ul class="cta-list">
+                        <li>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            Voucher dan info gratis ongkir dikirim ke email
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            Kabar varian kue baru dari produsen KueKu
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            Cukup satu email promo setiap minggu
+                        </li>
+                    </ul>
+
+                    <form class="newsletter-form" id="newsletterForm" novalidate>
+                        <label class="sr-only" for="newsletterEmail">Alamat email untuk berlangganan promo</label>
+                        <div class="newsletter-field">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <input type="email" id="newsletterEmail" name="email" placeholder="nama@email.com" autocomplete="email" required />
+                        </div>
+                        <button type="submit" class="btn btn-white btn-large">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i> Kirim Promo
+                        </button>
+                    </form>
+                    <p class="newsletter-note" id="newsletterNote"><i class="fas fa-lock" aria-hidden="true"></i> Email kamu aman dan tidak dibagikan ke pihak lain.</p>
+
+                    <div class="cta-buttons">
+                        <a href="#products" class="btn btn-outline-light scroll-link">
+                            <i class="fas fa-store" aria-hidden="true"></i> Mulai Belanja
+                        </a>
+                        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="btn btn-outline-light">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Chat WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#home" class="logo" aria-label="KueKu — beranda">
+                    <span class="logo-icon" aria-hidden="true">KK</span>
+                    <span class="logo-text">KueKu</span>
+                </a>
+                <p>Melestarikan kue tradisional Indonesia untuk masa kini.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                </div>
+                <div class="footer-payments" aria-label="Metode pembayaran yang didukung">
+                    <span>BCA</span><span>Mandiri</span><span>BRI</span><span>BNI</span>
+                    <span>GoPay</span><span>OVO</span><span>DANA</span><span>QRIS</span><span>COD</span>
+                </div>
+            </div>
+
+            <nav class="footer-links" aria-label="Tautan footer">
+                <div class="footer-col">
+                    <h4>Menu</h4>
+                    <a href="#home">Beranda</a>
+                    <a href="#products">Produk</a>
+                    <a href="#promo">Promo</a>
+                    <a href="#producers">Produser</a>
+                    <a href="#testimoni">Testimoni</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Bantuan</h4>
+                    <a href="panduan.html#langkah">Cara Pesan</a>
+                    <a href="panduan.html#bayar">Pembayaran</a>
+                    <a href="panduan.html#faq">Pertanyaan Umum</a>
+                    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Gabung &amp; Kontak</h4>
+                    <a href="dashboard.html"><i class="fas fa-store" aria-hidden="true"></i> Dashboard Penjual</a>
+                    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener"><i class="fas fa-phone" aria-hidden="true"></i> +62 812-3456-7890</a>
+                    <a href="mailto:info@kueku.com"><i class="fas fa-envelope" aria-hidden="true"></i> info@kueku.com</a>
+                    <a href="#contact"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Indonesia</a>
+                </div>
+            </nav>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 KueKu — Marketplace Kue Tradisional. Melestarikan kue khas Indonesia bersama produsen rumahan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+    <aside class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-header">
+            <h3 id="cartTitle"><i class="fas fa-shopping-cart" aria-hidden="true"></i> Keranjang Belanja</h3>
+            <button type="button" class="close-cart" id="closeCart" aria-label="Tutup keranjang">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-basket" aria-hidden="true"></i>
+                <p>Keranjangmu masih kosong</p>
+                <span>Yuk, pilih kue tradisional favoritmu!</span>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">Rp 0</span>
+            </div>
+            <p class="cart-shipping-hint" id="cartShippingHint"><i class="fas fa-truck" aria-hidden="true"></i> Gratis ongkir per toko untuk minimal 3 item dari toko yang sama</p>
+            <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">
+                <i class="fas fa-credit-card" aria-hidden="true"></i> Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content login-modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+            <div class="modal-header">
+                <div class="modal-brand">
+                    <span class="modal-logo-icon" aria-hidden="true">KK</span>
+                    <span class="modal-logo-text">KueKu</span>
+                </div>
+                <button type="button" class="modal-close" onclick="closeLoginModal()" aria-label="Tutup dialog masuk">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <h2 class="modal-title" id="loginModalTitle">Selamat Datang Kembali</h2>
+            <p class="modal-subtitle">Masuk ke akun KueKu Anda</p>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginEmail">Alamat Email</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <input type="email" id="loginEmail" placeholder="nama@email.com" autocomplete="username" required />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                        <input type="password" id="loginPassword" placeholder="Masukkan password" autocomplete="current-password" required />
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility()" aria-label="Tampilkan atau sembunyikan password">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="login-options-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe" />
+                        <span>Ingat saya</span>
+                    </label>
+                    <a href="#" class="forgot-password">Lupa password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full login-submit">
+                    <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Masuk
+                </button>
+                <div class="login-divider">
+                    <span>atau</span>
+                </div>
+                <p class="login-register-text">
+                    Belum punya akun? <a href="#" onclick="showRegisterForm()">Daftar sekarang</a>
+                </p>
+            </form>
+            <div id="loginError" class="login-error" role="alert" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-content login-modal" role="dialog" aria-modal="true" aria-label="Daftar akun baru">
+            <div class="modal-header">
+                <div class="modal-brand">
+                    <span class="modal-logo-icon" aria-hidden="true">KK</span>
+                    <span class="modal-logo-text">KueKu</span>
+                </div>
+                <button type="button" class="modal-close" onclick="closeRegisterModal()" aria-label="Tutup dialog pendaftaran">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <!-- STEP 1: Pilih Role -->
+            <div id="registerStep1">
+                <h2 class="modal-title">Daftar Akun Baru</h2>
+                <p class="modal-subtitle">Pilih apakah Anda ingin berbelanja atau berjualan</p>
+                <div class="role-selection" role="group" aria-label="Pilih peran akun">
+                    <button type="button" class="role-card" onclick="selectRegisterRole('buyer')">
+                        <div class="role-icon" aria-hidden="true"><i class="fas fa-shopping-cart"></i></div>
+                        <span class="role-title">Saya Pembeli</span>
+                        <p>Beli kue tradisional dari produsen terpercaya</p>
+                        <span class="role-check" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+                    </button>
+                    <button type="button" class="role-card" onclick="selectRegisterRole('producer')">
+                        <div class="role-icon" aria-hidden="true"><i class="fas fa-utensils"></i></div>
+                        <span class="role-title">Saya Penjual</span>
+                        <p>Jual kue buatan sendiri dan kelola pesanan</p>
+                        <span class="role-check" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Form Daftar -->
+            <div id="registerStep2" style="display:none;">
+                <div class="register-role-badge" id="registerRoleBadge"></div>
+                <form id="registerForm" class="login-form">
+                    <div class="form-group">
+                        <label for="registerName">Nama Lengkap</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-user" aria-hidden="true"></i>
+                            <input type="text" id="registerName" placeholder="Nama lengkap" autocomplete="name" required />
+                        </div>
+                    </div>
+                    <div class="form-group" id="registerProducerGroup" style="display:none;">
+                        <label for="registerProducerName">Nama Toko / Produsen</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-store" aria-hidden="true"></i>
+                            <input type="text" id="registerProducerName" placeholder="Contoh: Kue Bu Siti" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Alamat Email</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <input type="email" id="registerEmail" placeholder="nama@email.com" autocomplete="username" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <input type="password" id="registerPassword" placeholder="Minimal 6 karakter" autocomplete="new-password" required minlength="6" />
+                            <button type="button" class="toggle-password" onclick="toggleRegisterPasswordVisibility()" aria-label="Tampilkan atau sembunyikan password">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Konfirmasi Password</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <input type="password" id="registerConfirmPassword" placeholder="Konfirmasi password" autocomplete="new-password" required />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full login-submit">
+                        <i class="fas fa-user-plus" aria-hidden="true"></i> Daftar
+                    </button>
+                    <div class="login-divider">
+                        <span>atau</span>
+                    </div>
+                    <p class="login-register-text">
+                        Sudah punya akun? <a href="#" onclick="showLoginForm()">Masuk sekarang</a>
+                    </p>
+                    <p class="login-register-text" style="margin-top:0.3rem;">
+                        <a href="#" onclick="backToRoleSelection()"><i class="fas fa-arrow-left" aria-hidden="true"></i> Kembali pilih role</a>
+                    </p>
+                </form>
+            </div>
+            <div id="registerError" class="login-error" role="alert" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-content payment-modal" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+            <div class="modal-header">
+                <div class="modal-brand">
+                    <span class="modal-logo-icon" aria-hidden="true">KK</span>
+                    <span class="modal-logo-text" id="paymentModalTitle">Pembayaran</span>
+                </div>
+                <button type="button" class="modal-close" onclick="closePaymentModal()" aria-label="Tutup dialog pembayaran">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div id="paymentStep1">
+                <h3 class="payment-section-title"><i class="fas fa-receipt" aria-hidden="true"></i> Ringkasan Pesanan</h3>
+                <div class="order-summary" id="paymentOrderSummary"></div>
+
+                <h3 class="payment-section-title"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Alamat Pengiriman</h3>
+                <div class="address-form">
+                    <div class="address-grid">
+                        <div class="form-group">
+                            <label for="shipName">Nama Penerima</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-user" aria-hidden="true"></i>
+                                <input type="text" id="shipName" placeholder="Nama penerima" autocomplete="name" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipPhone">No. HP</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-phone" aria-hidden="true"></i>
+                                <input type="tel" id="shipPhone" placeholder="08xx xxxx xxxx" autocomplete="tel" inputmode="tel" required />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="shipAddress">Alamat Lengkap</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-home" aria-hidden="true"></i>
+                            <textarea id="shipAddress" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="shipCity">Kecamatan / Kota</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-map" aria-hidden="true"></i>
+                            <input type="text" id="shipCity" placeholder="Contoh: Tebet, Jakarta Selatan" autocomplete="address-level2" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="shipNote">Catatan untuk Kurir <span class="label-optional">(opsional)</span></label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-sticky-note" aria-hidden="true"></i>
+                            <input type="text" id="shipNote" placeholder="Contoh: titip ke pos satpam" />
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="payment-section-title"><i class="fas fa-ticket-alt" aria-hidden="true"></i> Voucher / Kode Promo</h3>
+                <div class="voucher-box">
+                    <label class="sr-only" for="voucherInput">Kode voucher</label>
+                    <input type="text" id="voucherInput" placeholder="Masukkan kode voucher" autocomplete="off" />
+                    <button type="button" class="btn btn-outline" id="voucherBtn" onclick="applyVoucher()">Pakai</button>
+                </div>
+                <div class="voucher-hint" id="voucherHint">
+                    <i class="fas fa-ticket-alt" aria-hidden="true"></i> Punya kode promo? Isi kolom voucher lalu klik Pakai.
+                </div>
+                <div class="voucher-applied" id="voucherApplied" style="display:none;"></div>
+
+                <h3 class="payment-section-title"><i class="fas fa-wallet" aria-hidden="true"></i> Pilih Metode Pembayaran</h3>
+                <div class="payment-methods" id="paymentMethods" role="group" aria-label="Metode pembayaran">
+                    <button type="button" class="payment-method active" data-method="bca" aria-pressed="true" onclick="selectPaymentMethod('bca')">
+                        <i class="fas fa-university" aria-hidden="true"></i>
+                        <span>BCA</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="mandiri" aria-pressed="false" onclick="selectPaymentMethod('mandiri')">
+                        <i class="fas fa-university" aria-hidden="true"></i>
+                        <span>Mandiri</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="bri" aria-pressed="false" onclick="selectPaymentMethod('bri')">
+                        <i class="fas fa-university" aria-hidden="true"></i>
+                        <span>BRI</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="bni" aria-pressed="false" onclick="selectPaymentMethod('bni')">
+                        <i class="fas fa-university" aria-hidden="true"></i>
+                        <span>BNI</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="gopay" aria-pressed="false" onclick="selectPaymentMethod('gopay')">
+                        <i class="fab fa-google-pay" aria-hidden="true"></i>
+                        <span>GoPay</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="ovo" aria-pressed="false" onclick="selectPaymentMethod('ovo')">
+                        <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                        <span>OVO</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="dana" aria-pressed="false" onclick="selectPaymentMethod('dana')">
+                        <i class="fas fa-wallet" aria-hidden="true"></i>
+                        <span>Dana</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="qris" aria-pressed="false" onclick="selectPaymentMethod('qris')">
+                        <i class="fas fa-qrcode" aria-hidden="true"></i>
+                        <span>QRIS</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="cod" aria-pressed="false" onclick="selectPaymentMethod('cod')">
+                        <i class="fas fa-money-bill-wave" aria-hidden="true"></i>
+                        <span>COD</span>
+                    </button>
+                </div>
+
+                <div class="payment-instructions" id="paymentInstructions" aria-live="polite"></div>
+
+                <div class="payment-actions">
+                    <button type="button" class="btn btn-primary btn-full" id="confirmPaymentBtn" onclick="confirmPayment()">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i> Konfirmasi Pembayaran
+                    </button>
+                    <button type="button" class="cancel-payment-link" onclick="closePaymentModal()">Batalkan Pesanan</button>
+                </div>
+            </div>
+
+            <div id="paymentStep2" style="display:none;">
+                <div class="payment-status-container" role="status" aria-live="polite">
+                    <div class="payment-status-icon" id="paymentStatusIcon" aria-hidden="true">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <h3 id="paymentStatusTitle">Memproses Pembayaran...</h3>
+                    <p id="paymentStatusDesc">Mohon tunggu sebentar</p>
+                    <div class="payment-status-detail" id="paymentStatusDetail"></div>
+                    <button type="button" class="btn btn-primary" id="paymentDoneBtn" onclick="closePaymentModal()" style="display:none;">
+                        <i class="fas fa-check" aria-hidden="true"></i> Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div class="modal-overlay" id="productDetailModal">
+        <div class="modal-content product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="productDetailTitle">
+            <div class="modal-header">
+                <div class="modal-brand">
+                    <span class="modal-logo-icon" aria-hidden="true">KK</span>
+                    <span class="modal-logo-text" id="productDetailTitle">Detail Produk</span>
+                </div>
+                <button type="button" class="modal-close" onclick="closeProductDetail()" aria-label="Tutup detail produk">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div id="productDetailBody"></div>
+        </div>
+    </div>
+
+    <!-- HELP MODAL (Cara Pesan / Pembayaran / Pengiriman / FAQ) -->
+    <div class="modal-overlay" id="helpModal">
+        <div class="modal-content help-modal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+            <div class="modal-header">
+                <div class="modal-brand">
+                    <span class="modal-logo-icon" aria-hidden="true">KK</span>
+                    <span class="modal-logo-text" id="helpModalTitle">Bantuan</span>
+                </div>
+                <button type="button" class="modal-close" onclick="closeHelp()" aria-label="Tutup bantuan">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="help-tabs" id="helpTabs" role="group" aria-label="Topik bantuan">
+                <button type="button" class="help-tab active" data-help="cara-pesan" aria-pressed="true">Cara Pesan</button>
+                <button type="button" class="help-tab" data-help="pembayaran" aria-pressed="false">Pembayaran</button>
+                <button type="button" class="help-tab" data-help="pengiriman" aria-pressed="false">Pengiriman</button>
+                <button type="button" class="help-tab" data-help="faq" aria-pressed="false">FAQ</button>
+            </div>
+            <div class="help-body" id="helpBody" aria-live="polite"></div>
+        </div>
+    </div>
+
+    <!-- FLOATING WHATSAPP -->
+    <a class="wa-float" href="https://wa.me/6281234567890" target="_blank" rel="noopener" aria-label="Chat kami lewat WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        <span class="wa-float-text">Chat Kami</span>
+    </a>
+
+    <!-- BACK TO TOP -->
+    <button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas" title="Kembali ke atas">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Scripts (urutan: core → algorithms → auth → cart → catalog → checkout → help → marketing → app) -->
+    <script src="js/core.js" defer></script>
+    <script src="js/algorithms.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/reviews.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+    <script src="js/notifications.js" defer></script>
+    <script src="js/help.js" defer></script>
+    <script src="js/marketing.js" defer></script>
+    <script src="js/seller.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>

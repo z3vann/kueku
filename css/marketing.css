@@ -1,0 +1,1021 @@
+/* ============================================================
+   KueKu — marketing.css | Promo bar, section marketing
+   (keunggulan, promo, cara belanja, testimoni, FAQ),
+   newsletter & footer pembayaran
+   Dimuat setelah polish.css, sebelum motion.css
+   ============================================================ */
+
+/* ============================================================
+   PROMO BAR — baris promo paling atas, ikut menggulir (bukan sticky)
+   ============================================================ */
+.promo-bar {
+    background: var(--red-deep);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.promo-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 40px;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+}
+
+.promo-bar-track {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.promo-bar-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding-right: 1.2rem;
+    margin-right: 1.2rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.28);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.promo-bar-item:last-child {
+    border-right: none;
+}
+
+.promo-bar-item i {
+    color: var(--gold-light);
+}
+
+.promo-bar-item strong {
+    color: var(--white);
+}
+
+.promo-bar-link {
+    flex-shrink: 0;
+    font-weight: 700;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: var(--transition);
+}
+
+.promo-bar-link:hover {
+    background: rgba(255, 255, 255, 0.26);
+    transform: translateX(3px);
+}
+
+/* ============================================================
+   HERO — chip kepercayaan, bukti sosial, kartu melayang
+   ============================================================ */
+.hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-trust li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+}
+
+.hero-trust li i {
+    color: var(--gold);
+}
+
+.hero-trust li strong {
+    color: var(--red-deep);
+}
+
+/* ============================================================
+   KEUNGGULAN — grid fitur marketing
+   ============================================================ */
+.features {
+    padding: 5rem 0;
+    background: var(--red-bg);
+}
+
+.features-grid {
+    display: grid;
+    /* 6 kartu → 3 kolom x 2 baris supaya tidak menyisakan kartu yatim */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+}
+
+.feature-card {
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.3rem;
+    box-shadow: none;
+    transition: border-color 0.15s ease;
+    overflow: hidden;
+}
+
+.feature-icon {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    background: var(--red-bg);
+    color: var(--red);
+    margin-bottom: 0.9rem;
+    transition: none;
+}
+
+.feature-card:nth-child(even) .feature-icon {
+    background: var(--gold-bg);
+    color: var(--gold);
+}
+
+.feature-card:hover .feature-icon {
+    background: var(--red-bg);
+    color: var(--red);
+}
+
+.feature-card h3 {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    color: var(--red-deep);
+    margin-bottom: 0.4rem;
+}
+
+.feature-card p {
+    position: relative;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+    .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   PROMO & VOUCHER — kupon sobek, bukan kartu grid generik
+   ============================================================ */
+.promo {
+    padding: 5rem 0;
+    background: var(--white);
+}
+
+.promo-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem 1.3rem;
+    margin-bottom: 2.4rem;
+    align-items: stretch;
+}
+
+/* Kertas kupon — sedikit miring, luruskan saat disorot */
+.promo-ticket {
+    display: flex;
+    align-items: stretch;
+    background: #FBF6EA;
+    border: 1px solid rgba(142, 47, 34, 0.28);
+    border-radius: 3px;
+    min-height: 148px;
+    position: relative;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.promo-ticket:nth-child(1) { transform: rotate(-0.7deg); }
+.promo-ticket:nth-child(2) { transform: rotate(0.5deg); }
+.promo-ticket:nth-child(3) { transform: rotate(-0.35deg); }
+
+.promo-ticket:hover {
+    transform: rotate(0deg);
+    border-color: rgba(142, 47, 34, 0.5);
+}
+
+/* Stub kiri: nilai promo + garis perforasi */
+.ticket-stub {
+    flex: 0 0 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 1rem 0.4rem;
+    background: var(--red);
+    color: #FAF6EC;
+    position: relative;
+    border-right: 2px dashed rgba(250, 246, 236, 0.55);
+}
+
+.promo-ticket.is-featured .ticket-stub {
+    background: var(--gold);
+    color: var(--red-deep);
+    border-right-color: rgba(138, 53, 36, 0.4);
+}
+
+/* Lobang sobekan kertas */
+.ticket-stub::before,
+.ticket-stub::after {
+    content: "";
+    position: absolute;
+    right: -9px;
+    width: 16px;
+    height: 16px;
+    background: var(--white);
+    border: 1px solid rgba(142, 47, 34, 0.28);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.ticket-stub::before { top: -9px; }
+.ticket-stub::after { bottom: -9px; }
+
+.ticket-big {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+.ticket-unit {
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    opacity: 0.9;
+}
+
+.ticket-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.05rem 1.15rem 0.9rem;
+    min-width: 0;
+}
+
+.ticket-body h3 {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    color: var(--red-deep);
+}
+
+.ticket-body p {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    flex: 1;
+}
+
+/* Nomor seri — kesan kupon cetak manual */
+.ticket-serial {
+    display: block;
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px dotted rgba(142, 47, 34, 0.35);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(122, 106, 96, 0.85);
+}
+
+.promo-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.5rem;
+    padding: 0.9rem 1.1rem;
+    background: var(--gold-bg);
+    border: 1px dashed rgba(142, 47, 34, 0.35);
+    border-radius: var(--radius-md);
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.promo-note i {
+    color: #25D366;
+    font-size: 1.15rem;
+}
+
+.promo-note a {
+    color: var(--red-deep);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.promo-note a:hover {
+    color: var(--red);
+}
+
+.voucher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.4rem;
+}
+
+.voucher-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px dashed rgba(180, 70, 47, 0.4);
+    border-radius: var(--radius-md);
+    padding: 1.4rem;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.voucher-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--red);
+}
+
+.voucher-type {
+    position: relative;
+    align-self: flex-start;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--red-deep);
+    background: var(--red-bg);
+    border: 1px solid var(--red-lightest);
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+}
+
+.voucher-value {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--red-deep);
+}
+
+.voucher-desc {
+    position: relative;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    min-height: 2.4em;
+}
+
+.voucher-footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+    margin-top: 0.4rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed rgba(142, 47, 34, 0.3);
+}
+
+.voucher-code {
+    font-family: "Plus Jakarta Sans", monospace;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    color: var(--red);
+    background: var(--white);
+    border: 1px solid rgba(192, 68, 47, 0.3);
+    padding: 0.4rem 0.8rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.voucher-code:hover {
+    background: var(--red);
+    color: var(--white);
+}
+
+.voucher-meta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+}
+
+.voucher-meta i { color: var(--gold); }
+
+.voucher-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    background: var(--white-cream);
+    border: 1px dashed rgba(142, 47, 34, 0.3);
+    border-radius: var(--radius-md);
+    color: var(--ink-soft);
+}
+
+.voucher-empty i {
+    font-size: 2rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.6rem;
+}
+
+/* ============================================================
+   CARA BELANJA — override latar & kartu langkah
+   ============================================================ */
+.how-it-works {
+    background: var(--white);
+}
+
+.how-it-works .step {
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+}
+
+.how-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+}
+
+/* ============================================================
+   TESTIMONI
+   ============================================================ */
+.testimonials {
+    padding: 5rem 0;
+    background: var(--white-cream);
+}
+
+.testimonial-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: none;
+}
+
+.testimonial-score {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.score-number {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--red-deep);
+}
+
+.score-stars i {
+    color: #A07A20;
+    font-size: 0.95rem;
+    margin-right: 0.1rem;
+}
+
+.score-stars {
+    display: block;
+    margin-bottom: 0.2rem;
+}
+
+.score-meta {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+}
+
+.testimonial-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.4rem;
+}
+
+.testimonial-points li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.testimonial-points i { color: var(--success); }
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.testimonial-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 1.4rem;
+    box-shadow: none;
+    transition: border-color 0.15s ease;
+}
+
+.testimonial-card:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.testimonial-stars i {
+    color: #A07A20;
+    font-size: 0.85rem;
+    margin-right: 0.12rem;
+}
+
+.testimonial-card blockquote p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--ink);
+}
+
+.testimonial-card figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: auto;
+}
+
+.testimonial-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+    background: var(--red-bg);
+    color: var(--red-deep);
+    flex-shrink: 0;
+}
+
+.testimonial-meta strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--red-deep);
+}
+
+.testimonial-meta span {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+}
+
+.testimonial-meta i { color: var(--success); }
+
+/* ============================================================
+   FAQ — accordion native <details>
+   ============================================================ */
+.faq {
+    padding: 5rem 0;
+    background: var(--white);
+}
+
+.faq-container {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.faq-intro .btn { margin-top: 1.5rem; }
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.faq-item {
+    background: var(--white-cream);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.faq-item[open] {
+    background: var(--white);
+    border-color: rgba(192, 68, 47, 0.35);
+    box-shadow: var(--shadow-sm);
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    list-style: none;
+    cursor: pointer;
+    padding: 1.05rem 1.3rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--red-deep);
+    transition: var(--transition);
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary:hover { color: var(--red); }
+
+.faq-icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    background: var(--red-bg);
+    color: var(--red);
+    transition: var(--transition);
+}
+
+.faq-item[open] .faq-icon {
+    background: var(--red);
+    color: var(--white);
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    padding: 0 1.3rem 1.2rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+}
+
+/* ============================================================
+   NEWSLETTER (CTA)
+   ============================================================ */
+.cta { overflow: hidden; position: relative; }
+
+.cta-content { max-width: 720px; }
+
+/* Label bagian di atas latar merah */
+.cta .section-tag-light {
+    color: rgba(255, 255, 255, 0.75);
+    background: none;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin: 0.4rem 0 0.8rem;
+    max-width: 560px;
+}
+
+.newsletter-field {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 1;
+    min-width: 250px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.35rem 0.9rem;
+    box-shadow: none;
+}
+
+.newsletter-field i { color: var(--ink-soft); }
+
+.newsletter-field input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--ink);
+    padding: 0.6rem 0;
+}
+
+.newsletter-field input::placeholder { color: var(--ink-soft); opacity: 0.65; }
+
+.newsletter-field:focus-within {
+    box-shadow: 0 0 0 3px rgba(232, 195, 100, 0.65);
+}
+
+.newsletter-note {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    margin-bottom: 1.6rem;
+}
+
+.newsletter-note i { color: var(--gold-light); }
+
+.newsletter-note.is-success { color: var(--gold-light); font-weight: 700; }
+
+/* ============================================================
+   TOMBOL WHATSAPP MENGAMBANG
+   z-index di bawah cart overlay (200) supaya tidak menutupi keranjang
+   ============================================================ */
+.wa-float {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 5.4rem;
+    z-index: 150;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: var(--white);
+    color: var(--red-deep);
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 0.7rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+}
+
+/* Sembunyikan saat keranjang / modal terbuka */
+.cart-overlay.open ~ .wa-float,
+.cart-sidebar.open ~ .wa-float,
+.modal-overlay.active ~ .wa-float {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.wa-float i {
+    color: #25D366;
+    font-size: 1.5rem;
+}
+
+.wa-float:hover {
+    transform: none;
+    color: var(--red);
+    box-shadow: var(--shadow-md);
+}
+
+/* ============================================================
+   FOOTER — metode pembayaran
+   ============================================================ */
+.footer-payments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.3rem;
+}
+
+.footer-payments span {
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    padding: 0.32rem 0.65rem;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+    .promo-bar-track .promo-bar-item:nth-child(n + 3) {
+        display: none;
+    }
+
+    .faq-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .faq-intro {
+        text-align: left;
+    }
+
+    .faq-intro .section-title::after {
+        display: none;
+    }
+
+    .faq-intro .section-desc {
+        margin: 0;
+    }
+
+    .testimonial-summary {
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .testimonial-score {
+        flex-direction: row;
+        gap: 0.9rem;
+    }
+
+    .testimonial-points {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    .promo-bar-track .promo-bar-item:nth-child(n + 2) {
+        display: none;
+    }
+
+    .promo-bar-inner {
+        gap: 0.6rem;
+    }
+
+    .hero-trust {
+        justify-content: flex-start;
+    }
+
+    .features,
+    .promo,
+    .testimonials,
+    .faq {
+        padding: 3.5rem 0;
+    }
+
+    .promo-ticket:nth-child(1),
+    .promo-ticket:nth-child(2),
+    .promo-ticket:nth-child(3) {
+        transform: none;
+    }
+
+    .promo-ticket:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Header lebih ramping supaya 5 ikon + logo muat di layar 360px */
+    .header-container {
+        gap: 0.4rem;
+    }
+
+    .logo {
+        gap: 0.45rem;
+        font-size: 1.05rem;
+    }
+
+    .logo-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.75rem;
+    }
+
+    .header-actions {
+        gap: 0.15rem;
+    }
+
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+
+    .cart-badge {
+        width: 16px;
+        height: 16px;
+        font-size: 0.55rem;
+    }
+
+    /* Ikon riwayat ada di menu akun, tag peran tidak muat di layar sempit */
+    .history-btn,
+    .user-role-tag {
+        display: none;
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    .user-badge .btn {
+        padding: 0.3rem 0.8rem;
+    }
+
+    .wa-float {
+        right: 1rem;
+        bottom: 4.75rem;
+        padding: 0.6rem 0.85rem;
+    }
+
+    .wa-float-text {
+        display: none;
+    }
+
+    .wa-float i {
+        font-size: 1.6rem;
+    }
+
+    .promo-bar {
+        font-size: 0.72rem;
+    }
+
+    .promo-bar-item {
+        padding-right: 0.7rem;
+        margin-right: 0.7rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .voucher-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .voucher-code {
+        text-align: center;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-field {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .newsletter-form .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .testimonial-summary {
+        padding: 1.3rem 1.1rem;
+    }
+
+    .faq-item summary {
+        padding: 0.95rem 1.1rem;
+        font-size: 0.9rem;
+    }
+
+    .faq-answer {
+        padding: 0 1.1rem 1.05rem;
+    }
+}
+
+/* Layar sangat sempit: longgarkan header agar tidak melewati tepi layar.
+   Favorit tetap bisa diakses lewat tab filter "Favorit" di katalog. */
+@media (max-width: 390px) {
+    #wishlistToggle {
+        display: none;
+    }
+}
+
+@media (max-width: 350px) {
+    .logo-text {
+        display: none;
+    }
+}

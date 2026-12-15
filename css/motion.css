@@ -1,0 +1,77 @@
+/* ============================================================
+   KueKu — motion.css | Transisi mikro saja (tanpa reveal/stagger)
+   ============================================================ */
+
+/* Konten tampil langsung — tanpa animasi muncul saat scroll */
+.reveal,
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+.products-grid .product-card,
+.producers-grid .producer-card,
+.recommend-grid .product-card,
+.filter-info {
+    animation: none;
+}
+
+.hero-badge.reveal,
+.hero-title.reveal,
+.hero-description.reveal,
+.hero-buttons.reveal,
+.hero-credit.reveal,
+.stat-item.reveal,
+.cta-list li.reveal {
+    transform: none;
+}
+
+.kue-illustration {
+    transition: none;
+}
+
+.nav-menu a,
+.icon-btn,
+.filter-tab,
+.chip,
+.wishlist-btn,
+.recommend-refresh,
+.qty-btn {
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.producer-card {
+    transition: border-color 0.2s ease, border-style 0.2s ease, transform 0.2s ease;
+}
+
+.producer-card:hover {
+    transform: rotate(0deg);
+}
+
+.section-title::after {
+    transition: none;
+}
+
+.product-card {
+    animation-fill-mode: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .products-grid .product-card,
+    .producers-grid .producer-card,
+    .filter-info,
+    .recommend-grid .product-card {
+        animation: none;
+    }
+}

@@ -1,0 +1,1229 @@
+/* ============================================================
+   KueKu — polish.css | Lapisan warna, kontras & penyempurnaan UI
+   ============================================================ */
+
+/* ============================================================
+   POLISH & COLOR THEORY — lapisan akhir UI/UX
+   60% netral hangat · 25% merah · 10% putih · 5% emas
+   ============================================================ */
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.18);
+    z-index: 1002;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#scrollProgressBar {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+    box-shadow: none;
+    transition: width 0.15s linear;
+}
+
+/* ---------- Header sticky polish ---------- */
+.site-header {
+    transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.site-header.scrolled {
+    box-shadow: 0 1px 0 rgba(43, 33, 28, 0.06), 0 4px 12px rgba(43, 33, 28, 0.1);
+}
+
+/* ---------- Back to top ---------- */
+.back-to-top {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--red);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 150;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: none;
+    pointer-events: none;
+    box-shadow: var(--shadow-sm);
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.back-to-top:hover {
+    transform: none;
+    background: var(--red-deep);
+    box-shadow: none;
+}
+
+/* Jangan timpa keranjang / modal */
+.cart-overlay.open ~ .back-to-top,
+.cart-sidebar.open ~ .back-to-top,
+.modal-overlay.active ~ .back-to-top {
+    opacity: 0 !important;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ---------- Buttons — solid, tanpa efek berlebih ---------- */
+.btn {
+    position: relative;
+}
+
+.btn::after {
+    display: none;
+}
+
+.btn-primary {
+    background: var(--red);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--red-deep);
+}
+
+.btn-outline {
+    border-color: rgba(180, 70, 47, 0.4);
+    color: var(--red-deep);
+}
+
+.btn-outline:hover {
+    border-color: var(--red);
+    background: var(--red-bg);
+}
+
+/* ---------- Product card ---------- */
+.product-card {
+    border: 1px solid var(--line);
+    box-shadow: none;
+    transition: border-color 0.15s ease;
+}
+
+.product-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: rgba(142, 47, 34, 0.25);
+}
+
+.product-card:hover .product-photo {
+    transform: none;
+}
+
+.product-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: var(--gold-bg);
+    color: #4A3226;
+    border: 1px solid var(--gold-light);
+    box-shadow: none;
+    transform: rotate(-2deg);
+}
+
+.product-badge.popular {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    box-shadow: none;
+}
+
+.wishlist-btn {
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.wishlist-btn.active {
+    animation: none;
+}
+
+.stock-out-tag {
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    background: rgba(43, 33, 28, 0.75);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.out-of-stock {
+    filter: saturate(0.75);
+}
+
+.out-of-stock .product-info {
+    opacity: 0.85;
+}
+
+.product-producer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.product-producer i {
+    color: var(--red-light);
+    font-size: 0.68rem;
+}
+
+.product-info h3 {
+    transition: color 0.2s ease;
+}
+
+.product-info h3:hover {
+    color: var(--red);
+}
+
+/* ---------- Filter tabs & chips ---------- */
+.filter-tabs .filter-tab.active {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    box-shadow: none;
+}
+
+.filter-info {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--red-bg);
+    border: 1px dashed rgba(142, 47, 34, 0.25);
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+}
+
+.filter-info strong {
+    color: var(--red-deep);
+}
+
+/* ---------- Empty state "Barang tidak ditemukan" ---------- */
+.empty-state {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    border-radius: var(--radius-md);
+    background: var(--white-cream);
+    border: 1px dashed rgba(142, 47, 34, 0.22);
+    box-shadow: none;
+}
+
+.empty-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--white);
+    border: 1px solid rgba(142, 47, 34, 0.2);
+    color: var(--red-light);
+    font-size: 1.8rem;
+    margin-bottom: 1.1rem;
+    animation: none;
+}
+
+.empty-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--red-deep);
+    margin-bottom: 0.6rem;
+}
+
+.empty-desc {
+    max-width: 480px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 1.2rem;
+}
+
+.empty-desc strong {
+    color: var(--red);
+    word-break: break-word;
+}
+
+.empty-chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.4rem;
+}
+
+.empty-chips-label {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    font-weight: 600;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+}
+
+.chip i {
+    font-size: 0.72rem;
+}
+
+.empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+}
+
+.empty-note {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.empty-note i {
+    color: var(--gold);
+}
+
+/* ---------- Rekomendasi ---------- */
+.recommend-block {
+    margin-top: 3rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.recommend-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.recommend-tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background: var(--gold-bg);
+    color: #A07A20;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: none;
+    border: 1px solid rgba(201, 138, 27, 0.3);
+    margin-bottom: 0.5rem;
+}
+
+.recommend-tag i {
+    color: var(--gold);
+}
+
+.recommend-title {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+}
+
+.recommend-desc {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+}
+
+.recommend-desc i {
+    color: var(--gold);
+}
+
+.recommend-refresh {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--red-deep);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.recommend-refresh:hover {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+}
+
+.recommend-refresh:hover i {
+    animation: none;
+}
+
+.recommend-grid .product-card {
+    animation: none;
+}
+
+/* ---------- Cart ---------- */
+.cart-shipping-hint {
+    margin: 0.6rem 0 0;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.3s ease;
+}
+
+.cart-shipping-hint i {
+    color: var(--gold);
+}
+
+.cart-shipping-hint.free {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.cart-shipping-hint.free i {
+    color: var(--success);
+}
+
+.cart-total {
+    background: var(--white-cream);
+    border-radius: var(--radius-md);
+    padding: 0.9rem 1rem;
+}
+
+.cart-total span:last-child {
+    color: var(--red-deep);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+}
+
+/* ---------- Statistik & section headers ---------- */
+.stat-item {
+    padding: 1.2rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: none;
+    text-align: left;
+    transition: none;
+}
+
+.stat-item:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.section-title {
+    position: relative;
+    display: block;
+    padding-bottom: 0;
+}
+
+.section-title::after {
+    display: none;
+}
+
+/* ---------- Reveal on scroll (dimatikan — konten tampil langsung) ---------- */
+.reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Modal & form polish ---------- */
+.modal-overlay {
+    background: rgba(30, 20, 16, 0.55);
+}
+
+.modal {
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.15s ease both;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.form-control:focus {
+    border-color: var(--red-light);
+    box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.15);
+}
+
+/* ---------- Toast & sidebar ---------- */
+.toast {
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cart-sidebar {
+    box-shadow: -12px 0 40px rgba(43, 33, 28, 0.18);
+}
+
+/* ---------- CTA & footer ---------- */
+.cta-box {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.site-footer {
+    background: var(--dark);
+}
+
+.site-footer a:hover {
+    color: var(--gold-light);
+}
+
+/* ---------- Responsive polish ---------- */
+@media (max-width: 768px) {
+    .recommend-block {
+        padding: 1.1rem;
+    }
+
+    .recommend-title {
+        font-size: 1.25rem;
+    }
+
+    .empty-state {
+        padding: 2.2rem 1.1rem;
+    }
+
+    .empty-icon {
+        width: 78px;
+        height: 78px;
+        font-size: 1.9rem;
+    }
+
+    .back-to-top {
+        right: 1rem;
+        bottom: 1rem;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (max-width: 480px) {
+    .empty-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .empty-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .recommend-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .recommend-refresh {
+        justify-content: center;
+    }
+}
+
+/* ---------- Aksesibilitas: kurangi animasi ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .empty-icon,
+    .recommend-grid .product-card,
+    .modal,
+    .wishlist-btn.active {
+        animation: none;
+    }
+
+    * {
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ============================================================
+   FINAL REFINEMENT — Bersih, Simpel, Modern
+   Netral krem 60% · Merah bata 25% · Putih 10% · Emas 5%
+   ============================================================ */
+
+::selection {
+    background: var(--red-lightest);
+    color: var(--red-deep);
+}
+
+:focus-visible {
+    outline: 2px solid var(--red-mid);
+    outline-offset: 2px;
+}
+
+/* Scrollbar halus */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--white-cream);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--red-lightest);
+    border-radius: 999px;
+    border: 2px solid var(--white-cream);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--red-light);
+}
+
+/* ---------- Header: solid rapi, garis tipis terang ---------- */
+.site-header {
+    box-shadow: none;
+    border-bottom: 1px solid rgba(250, 246, 236, 0.35);
+}
+
+.site-header.scrolled {
+    box-shadow: 0 1px 0 rgba(43, 33, 28, 0.08), 0 2px 8px rgba(43, 33, 28, 0.08);
+    border-bottom-color: rgba(250, 246, 236, 0.45);
+}
+
+.logo-icon {
+    background: var(--gold-bg);
+    color: var(--red-deep);
+    border: none;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+
+.nav-menu a {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--gold-light);
+}
+
+.nav-menu a.active::after {
+    background: var(--gold-light);
+    height: 2px;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.cart-badge {
+    background: var(--gold-light);
+    color: var(--red-deep);
+    box-shadow: 0 0 0 2px var(--red);
+}
+
+/* ---------- Hero: bersih, minim dekorasi ---------- */
+.hero {
+    background: var(--white-cream);
+    padding: 4.5rem 0 5.5rem;
+}
+
+.hero-badge {
+    background: var(--gold-bg);
+    color: var(--red-deep);
+    border: 1px solid rgba(201, 138, 27, 0.25);
+}
+
+.hero-title {
+    color: var(--ink);
+}
+
+.hero-title em {
+    color: var(--red);
+}
+
+.hero-description {
+    color: var(--ink-soft);
+}
+
+.hero-credit {
+    opacity: 0.55;
+}
+
+/* ---------- Stats: kartu tipis, rapi ---------- */
+.stats {
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.stat-item {
+    border: 1px solid var(--line);
+    box-shadow: none;
+    background: var(--white);
+}
+
+.stat-item:hover {
+    box-shadow: var(--shadow-sm);
+    border-color: var(--red-lightest);
+}
+
+.stat-number {
+    color: var(--red);
+}
+
+/* ---------- Section headers ---------- */
+.section-tag {
+    color: var(--ink-soft);
+}
+
+.section-title {
+    color: var(--ink);
+}
+
+.section-title::after {
+    display: none;
+}
+
+.section-desc {
+    color: var(--ink-soft);
+}
+
+/* ---------- Filter tabs ---------- */
+.filter-tab {
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink-soft);
+    padding: 0.5rem 1.1rem;
+    border-radius: 4px;
+}
+
+.filter-tab:hover {
+    color: var(--red-deep);
+    background: var(--red-bg);
+    border-color: var(--red-lightest);
+}
+
+.filter-tab.active {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+    box-shadow: none;
+}
+
+/* ---------- Toolbar & sort ---------- */
+.products-toolbar {
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.sort-control label {
+    color: var(--ink-soft);
+}
+
+.sort-control select {
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+}
+
+.sort-control select:focus {
+    border-color: var(--red-light);
+}
+
+.back-to-products {
+    background: var(--white);
+}
+
+/* ---------- Product cards: border tipis, hover lembut ---------- */
+.product-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: rgba(142, 47, 34, 0.25);
+}
+
+.product-image {
+    background: var(--gold-bg);
+}
+
+.product-info h3 {
+    color: var(--ink);
+}
+
+.product-info h3:hover {
+    color: var(--red);
+}
+
+.product-rating i {
+    color: var(--gold);
+}
+
+.product-rating span {
+    color: var(--ink-soft);
+}
+
+.product-price .price {
+    color: var(--red-deep);
+}
+
+.wishlist-btn {
+    border: 1px solid var(--line);
+}
+
+.wishlist-btn.active {
+    color: var(--red);
+    background: var(--red-bg);
+}
+
+.filter-info {
+    background: var(--red-bg);
+    border: 1px dashed var(--red-lightest);
+    color: var(--ink-soft);
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+    background: var(--white-cream);
+    border: 1px dashed var(--red-lightest);
+    box-shadow: none;
+}
+
+.empty-icon {
+    border: 1px dashed var(--red-lightest);
+    color: var(--red);
+    background: var(--white);
+}
+
+.empty-title {
+    color: var(--ink);
+}
+
+.empty-chips-label {
+    color: var(--ink-soft);
+}
+
+.chip {
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+}
+
+.chip:hover {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+}
+
+/* ---------- Rekomendasi ---------- */
+.recommend-block {
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.recommend-tag {
+    background: var(--gold-bg);
+    color: var(--red-deep);
+    border: 1px solid rgba(201, 138, 27, 0.25);
+}
+
+.recommend-title {
+    color: var(--ink);
+}
+
+.recommend-desc {
+    color: var(--ink-soft);
+}
+
+.recommend-refresh {
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--red-deep);
+}
+
+.recommend-refresh:hover {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+}
+
+/* ---------- Producers ---------- */
+.producer-card {
+    border: 1px dashed rgba(142, 47, 34, 0.35);
+    box-shadow: none;
+    background: #FDFAF3;
+}
+
+.producer-card:hover {
+    box-shadow: none;
+    border-style: solid;
+    border-color: rgba(142, 47, 34, 0.45);
+}
+
+.producer-card h3 {
+    color: var(--ink);
+}
+
+.producer-specialty {
+    color: var(--red);
+}
+
+.producer-location,
+.producer-stats {
+    color: var(--ink-soft);
+}
+
+/* ---------- Buttons: solid, tanpa shimmer berlebih ---------- */
+.btn {
+    border-radius: var(--radius-sm);
+    border-width: 1px;
+}
+
+.btn::after {
+    display: none;
+}
+
+.btn-primary {
+    background: var(--red);
+    box-shadow: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--red-deep);
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-outline {
+    background: var(--white);
+    border-color: var(--line);
+    color: var(--red-deep);
+}
+
+.btn-outline:hover {
+    background: var(--red-bg);
+    border-color: var(--red-lightest);
+    color: var(--red-deep);
+}
+
+.btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.35);
+    color: var(--white);
+}
+
+.btn-white {
+    background: var(--white);
+    color: var(--red-deep);
+}
+
+.btn-white:hover {
+    background: var(--gold-bg);
+}
+
+/* ---------- CTA ---------- */
+.cta {
+    background: var(--red-deep);
+}
+
+.cta-list li {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.cta-list li i {
+    color: var(--gold-light);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background: var(--dark);
+}
+
+.social-links a {
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.social-links a:hover {
+    background: var(--red);
+    color: var(--white);
+}
+
+/* ---------- Modals & forms ---------- */
+.modal-overlay {
+    background: rgba(30, 20, 16, 0.5);
+}
+
+.modal-content {
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--line);
+}
+
+.form-control {
+    border: 1px solid var(--line);
+    background: var(--white);
+    border-radius: var(--radius-sm);
+}
+
+.form-control:focus {
+    border-color: var(--red-light);
+    box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.15);
+}
+
+/* ---------- Cart sidebar ---------- */
+.cart-sidebar {
+    border-left: 1px solid var(--line);
+}
+
+.cart-header {
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-header h3 {
+    color: var(--white);
+}
+
+.cart-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+}
+
+.cart-footer {
+    border-top: 1px solid var(--line);
+}
+
+.cart-total {
+    background: var(--red-bg);
+    border: 1px solid var(--red-lightest);
+}
+
+.cart-total span:last-child {
+    color: var(--red-deep);
+}
+
+.cart-shipping-hint {
+    color: var(--ink-soft);
+}
+
+.cart-shipping-hint.free {
+    color: var(--success);
+}
+
+/* ---------- Toast ---------- */
+.toast {
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Payment & timeline ---------- */
+.payment-method {
+    border: 1px solid var(--line);
+}
+
+.payment-method.active {
+    border-color: var(--red);
+    background: var(--red-bg);
+}
+
+.payment-instruction-card {
+    border: 1px solid var(--line);
+}
+
+.payment-account-box {
+    background: var(--gold-bg);
+    border: 1px dashed rgba(201, 138, 27, 0.4);
+}
+
+.payment-account-number {
+    color: var(--red-deep);
+}
+
+.order-timeline::before {
+    background: var(--red-lightest);
+}
+
+.timeline-dot {
+    background: var(--red-lightest);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 1px var(--red-lightest);
+}
+
+.timeline-step.current .timeline-dot,
+.timeline-step.done .timeline-dot {
+    background: var(--red);
+    box-shadow: 0 0 0 1px var(--red);
+}
+
+.timeline-label {
+    color: var(--ink-soft);
+}
+
+.timeline-step.current .timeline-label {
+    color: var(--red-deep);
+}
+
+/* ---------- Back to top ---------- */
+.back-to-top {
+    background: var(--red);
+    border-radius: var(--radius-sm);
+    transform: none;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: var(--shadow-sm);
+    transition: opacity 0.2s ease;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.back-to-top:hover {
+    transform: none;
+    background: var(--red-deep);
+    box-shadow: none;
+}
+
+/* ---------- Scroll progress ---------- */
+#scrollProgressBar {
+    background: var(--gold);
+    box-shadow: none;
+}
+
+/* ---------- Responsif final ---------- */
+@media (max-width: 768px) {
+    .hero {
+        padding: 3rem 0 3.5rem;
+    }
+
+    .filter-tab {
+        padding: 0.5rem 1.1rem;
+        font-size: 0.8rem;
+    }
+
+    .products-toolbar {
+        border-radius: var(--radius-md);
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sort-control {
+        justify-content: space-between;
+    }
+
+    .btn {
+        padding: 0.7rem 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 0.9rem;
+    }
+
+    .product-info {
+        padding: 0.9rem;
+    }
+
+    .product-info h3 {
+        font-size: 0.95rem;
+    }
+
+    /* Cegah tombol "Tambah" terpotong keluar kartu pada layar sempit */
+    .product-price {
+        flex-wrap: wrap;
+        gap: 0.35rem 0.5rem;
+    }
+
+    .product-price .price {
+        font-size: 1.05rem;
+    }
+
+    .product-price .btn {
+        margin-left: auto;
+        padding: 0.4rem 0.7rem;
+        font-size: 0.7rem;
+    }
+}
+
+

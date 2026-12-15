@@ -1,0 +1,2166 @@
+/* ============================================================
+   KueKu — refine.css
+   Lapisan akhir: warna & kontras (WCAG AA), aksesibilitas,
+   tipografi editorial, dan detail kartu yang terasa dibuat tangan.
+
+   Dimuat PALING AKHIR di index.html, dashboard.html, panduan.html.
+   Prinsip warna: 60% krem hangat · 30% terakota · 8% putih · 2% emas.
+   Tidak ada gradien ungu, kaca buram, atau sudut serba 24px.
+   ============================================================ */
+
+/* ---------- 1. TOKEN WARNA & SKALA ---------- */
+:root {
+    color-scheme: light;
+
+    /* Terakota: dinaikkan kontrasnya supaya teks kecil tetap terbaca */
+    --red-deep: #7A2C1D;
+    --red: #A33D29;
+    --red-mid: #BC5A43;
+    --red-light: #C97B66;
+    --red-lightest: #F2DCD4;
+    --red-bg: #FBF3EF;
+
+    /* Emas hangat: --gold untuk isian, --gold-ink khusus teks di latar terang */
+    --gold: #C68A22;
+    --gold-light: #F2E2B8;
+    --gold-bg: #FCF5E6;
+    --gold-ink: #7A5A10;
+
+    /* Netral hangat: ink-soft digelapkan agar lolos 4.5:1 di atas krem */
+    --white: #FFFFFF;
+    --white-cream: #FCFAF5;
+    --paper: #FFFDF8;
+    --dark: #241B16;
+    --ink: #241B16;
+    --ink-soft: #5F4D43;
+    --ink-mute: #79665B;
+    --line: rgba(36, 27, 22, 0.12);
+    --line-strong: rgba(36, 27, 22, 0.2);
+
+    --success: #3C6A4A;
+    --success-bg: #ECF4EE;
+    --danger: #A33D29;
+
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    --shadow-xs: 0 1px 2px rgba(36, 27, 22, 0.06);
+    --shadow-sm: 0 2px 6px rgba(36, 27, 22, 0.07);
+    --shadow-card: 0 10px 26px rgba(36, 27, 22, 0.07);
+    --shadow-lg: 0 18px 46px rgba(36, 27, 22, 0.14);
+
+    --focus-ring: 0 0 0 3px var(--white), 0 0 0 6px var(--red-deep);
+}
+
+/* ---------- 2. AKSESIBILITAS DASAR ---------- */
+html {
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background: var(--white-cream);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+::selection {
+    background: var(--red-lightest);
+    color: var(--red-deep);
+}
+
+/* Fokus dua lapis: cincin putih + cincin gelap, terlihat di latar
+   terang maupun merah. Menimpa aturan fokus sebelumnya. */
+:focus-visible {
+    outline: 3px solid var(--red-deep);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--white);
+    border-radius: var(--radius-xs);
+}
+
+/* Di header merah, cincin gelap tenggelam — pakai emas. */
+.site-header :focus-visible,
+.cta :focus-visible {
+    outline-color: var(--gold-light);
+    box-shadow: 0 0 0 5px var(--red-deep);
+}
+
+/* Tombol "Lewati ke konten" harus selalu terlihat saat fokus */
+.skip-link:focus,
+.skip-link:focus-visible {
+    top: 0;
+    box-shadow: var(--shadow-lg);
+    outline-offset: 0;
+}
+
+/* Jangan paksa fokus ring pada landmark utama */
+#main:focus,
+#main:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Banner <noscript> */
+.noscript-banner {
+    margin: 0;
+    padding: 0.85rem 1.25rem;
+    background: #FFF4CE;
+    color: #5C4300;
+    border-bottom: 1px solid rgba(92, 67, 0, 0.25);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Utilitas tambahan */
+.visually-hidden,
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* ---------- 3. TIPOGRAFI EDITORIAL ---------- */
+.hero-title,
+.section-title,
+.cta-title,
+.modal-title,
+.page-block-title,
+.dash-page-head h1,
+.dash-hero-text h2,
+.dash-panel-head h2,
+.empty-title {
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+}
+
+.hero-description,
+.section-desc,
+.empty-desc,
+.info-item p,
+.step-content > p,
+.testimonial-card blockquote p,
+.faq-answer p,
+.dash-login-box p {
+    text-wrap: pretty;
+}
+
+/* Label kecil: huruf kapital renggang seperti label toko roti */
+.section-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red-deep);
+    margin-bottom: 0.45rem;
+}
+
+.section-tag-light {
+    color: var(--gold-light);
+}
+
+/* Garis emas kecil di atas judul section — penanda tangan visual */
+.section-header::before,
+.page-head::before {
+    content: "";
+    display: block;
+    width: 46px;
+    height: 2px;
+    margin-bottom: 0.85rem;
+    background: var(--gold);
+    border-radius: 2px;
+}
+
+.section-title {
+    line-height: 1.16;
+}
+
+.section-desc {
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Angka harga selalu rata kolom */
+.price,
+.order-item-subtotal,
+.order-total-row,
+.cart-item-price,
+.cart-total,
+.dash-stat-num,
+.voucher-value,
+.reward-code,
+.payment-account-number {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+}
+
+/* ---------- 4. HEADER & NAVIGASI ---------- */
+.site-header {
+    background: var(--red);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 1px 0 rgba(36, 27, 22, 0.08);
+}
+
+.site-header.scrolled {
+    background: var(--red-deep);
+    box-shadow: 0 8px 22px rgba(36, 27, 22, 0.18);
+}
+
+.logo {
+    letter-spacing: -0.01em;
+}
+
+.logo-icon {
+    background: var(--gold-light);
+    color: var(--red-deep);
+    border-color: rgba(255, 255, 255, 0.55);
+    transform: rotate(-3deg);
+    transition: transform 0.18s ease;
+}
+
+.logo:hover .logo-icon {
+    transform: rotate(0deg);
+}
+
+.nav-menu a {
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 0.88rem;
+    letter-spacing: 0.01em;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--gold-light);
+}
+
+.nav-menu a.active::after {
+    background: var(--gold-light);
+    height: 2px;
+}
+
+.icon-btn {
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid transparent;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: var(--white);
+}
+
+.icon-btn:active {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.cart-badge {
+    background: var(--gold-light);
+    color: var(--red-deep);
+    box-shadow: 0 0 0 2px var(--red);
+    font-size: 0.62rem;
+}
+
+/* Badge akun */
+.user-badge-inner {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.user-role-tag {
+    background: rgba(255, 255, 255, 0.16);
+    color: var(--gold-light);
+}
+
+/* ---------- 5. TOMBOL ---------- */
+.btn {
+    min-height: 44px;
+    padding: 0.68rem 1.3rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    letter-spacing: 0.005em;
+    transition: background 0.16s ease, border-color 0.16s ease,
+        color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+}
+
+.btn-primary:focus-visible,
+.filter-tab.active:focus-visible,
+.dash-tab.active:focus-visible,
+.payment-method.active:focus-visible {
+    outline-color: var(--gold-light);
+    box-shadow: 0 0 0 5px var(--red-deep);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--red-deep);
+    border-color: var(--red-deep);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-outline {
+    background: var(--paper);
+    color: var(--red-deep);
+    border-color: var(--line-strong);
+}
+
+.btn-outline:hover {
+    background: var(--red-bg);
+    border-color: var(--red-light);
+    color: var(--red-deep);
+}
+
+.btn-white {
+    background: var(--white);
+    color: var(--red-deep);
+    border-color: var(--white);
+}
+
+.btn-white:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+}
+
+.btn-white:focus-visible {
+    outline-color: var(--gold-light);
+}
+
+.btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: var(--white);
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-sm {
+    min-height: 36px;
+    padding: 0.4rem 0.9rem;
+}
+
+.btn:disabled,
+.btn[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* ---------- 6. HERO ---------- */
+.hero {
+    background:
+        linear-gradient(180deg, #FBF7ED 0%, var(--white-cream) 78%);
+    padding: 4.25rem 0 5rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-badge {
+    background: var(--gold-bg);
+    color: var(--red-deep);
+    border-color: rgba(122, 90, 16, 0.28);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.hero-title {
+    color: var(--ink);
+    line-height: 1.06;
+}
+
+.hero-title em {
+    color: var(--red);
+    font-style: italic;
+}
+
+.hero-description {
+    color: var(--ink-soft);
+    max-width: 36rem;
+}
+
+.hero-trust {
+    gap: 0.6rem 1.1rem;
+}
+
+.hero-trust li {
+    color: var(--ink-soft);
+}
+
+.hero-trust li i {
+    color: var(--gold);
+}
+
+.hero-trust li strong {
+    color: var(--ink);
+}
+
+.hero-credit {
+    color: var(--ink-soft);
+    opacity: 1;
+    font-size: 0.82rem;
+}
+
+.kue-illustration {
+    filter: saturate(0.95);
+}
+
+/* ---------- 7. FILTER, TOOLBAR, PENCARIAN ---------- */
+.filter-tabs {
+    gap: 0.45rem;
+}
+
+.filter-tab {
+    min-height: 40px;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-weight: 700;
+}
+
+.filter-tab:hover {
+    background: var(--red-bg);
+    border-color: var(--red-lightest);
+    color: var(--red-deep);
+}
+
+.filter-tab.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+    box-shadow: var(--shadow-xs);
+}
+
+.filter-tab[aria-pressed="true"] i {
+    color: var(--gold-light);
+}
+
+.products-toolbar {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: var(--shadow-xs);
+    padding: 0.65rem 0.9rem;
+}
+
+.result-count {
+    color: var(--ink-soft);
+}
+
+.result-count.not-found {
+    color: var(--red-deep);
+    background: var(--red-bg);
+    border: 1px dashed var(--red-light);
+    border-radius: var(--radius-sm);
+}
+
+.sort-control label {
+    color: var(--ink-soft);
+    font-weight: 700;
+}
+
+.sort-control select {
+    min-height: 40px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
+    background: var(--white);
+    color: var(--ink);
+    padding: 0.45rem 0.85rem;
+}
+
+.sort-control select:hover {
+    border-color: var(--red-light);
+}
+
+.sort-algorithm {
+    border-left: 2px solid var(--gold);
+    padding-left: 0.6rem;
+    color: var(--ink-soft);
+}
+
+.sort-algorithm-name {
+    color: var(--red-deep);
+    font-weight: 700;
+}
+
+.sort-algorithm-meta {
+    color: var(--ink-mute);
+}
+
+.filter-info {
+    background: var(--red-bg);
+    border: 1px dashed var(--red-lightest);
+    color: var(--ink-soft);
+    border-radius: var(--radius-sm);
+}
+
+.filter-info strong {
+    color: var(--red-deep);
+}
+
+/* Kotak pencarian di header */
+.search-wrapper {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+}
+
+.search-wrapper input {
+    min-height: 40px;
+    color: var(--ink);
+}
+
+.search-wrapper input::placeholder {
+    color: var(--ink-mute);
+    opacity: 1;
+}
+
+/* ---------- 8. KARTU PRODUK ---------- */
+.products-grid {
+    gap: 1.35rem;
+}
+
+.product-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.product-card:hover {
+    border-color: rgba(122, 44, 29, 0.32);
+    box-shadow: var(--shadow-card);
+}
+
+.product-image {
+    height: 184px;
+    background: var(--gold-bg);
+}
+
+/* Tombol gambar: seluruh area foto bisa diklik & dijangkau keyboard */
+.product-image-btn {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.product-image-btn:focus-visible {
+    outline: 3px solid var(--red-deep);
+    outline-offset: -4px;
+    box-shadow: inset 0 0 0 6px var(--white);
+}
+
+.product-image-btn .product-photo,
+.product-image-btn .monogram-avatar {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-image-btn .monogram-avatar {
+    font-size: 2rem;
+    border-radius: 0;
+    transform: none;
+}
+
+/* Scrim tipis supaya badge & tombol favorit tetap terbaca */
+.product-image::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 68px;
+    background: linear-gradient(180deg, rgba(36, 27, 22, 0.16), transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.product-badge {
+    z-index: 3;
+    box-shadow: var(--shadow-xs);
+}
+
+.product-badge.popular {
+    background: var(--red-deep);
+    border-color: var(--red-deep);
+    color: var(--white);
+}
+
+.wishlist-btn {
+    z-index: 4;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--line);
+    color: var(--red);
+    box-shadow: var(--shadow-xs);
+    transition: background 0.16s ease, color 0.16s ease,
+        border-color 0.16s ease;
+}
+
+.wishlist-btn:hover {
+    background: var(--white);
+    color: var(--red-deep);
+    border-color: var(--red-light);
+    transform: none;
+}
+
+.wishlist-btn.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+}
+
+.wishlist-btn.active:hover {
+    background: var(--red-deep);
+}
+
+.stock-out-tag {
+    z-index: 3;
+    background: rgba(36, 27, 22, 0.82);
+    border-radius: var(--radius-xs);
+    letter-spacing: 0.06em;
+}
+
+.product-info {
+    padding: 1.05rem 1.1rem 1.15rem;
+}
+
+.product-producer {
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    opacity: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.product-producer i {
+    color: var(--red-light);
+}
+
+.product-info h3 {
+    min-height: 2.75em;
+    margin-bottom: 0.35rem;
+    line-height: 1.35;
+}
+
+.product-title-btn {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.35;
+}
+
+.product-title-btn:hover {
+    color: var(--red);
+}
+
+.product-rating {
+    color: var(--gold-ink);
+    font-weight: 700;
+    font-size: 0.84rem;
+}
+
+.product-rating i {
+    color: var(--gold);
+}
+
+.product-rating span {
+    color: var(--ink-soft);
+    font-weight: 500;
+}
+
+.product-stock {
+    color: var(--ink-soft);
+    font-size: 0.76rem;
+    margin-bottom: 0.2rem;
+}
+
+.product-stock i {
+    color: var(--red-light);
+}
+
+.product-stock span {
+    opacity: 1;
+    color: var(--ink-mute);
+}
+
+.product-price {
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--line);
+}
+
+.product-price .price {
+    color: var(--red-deep);
+    font-size: 1.15rem;
+}
+
+.product-price .btn {
+    min-height: 38px;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.75rem;
+}
+
+.out-of-stock {
+    filter: saturate(0.7);
+}
+
+.out-of-stock .product-info {
+    opacity: 0.9;
+}
+
+.empty-state {
+    background: var(--paper);
+    border: 1px dashed var(--line-strong);
+}
+
+.empty-title {
+    color: var(--ink);
+}
+
+.empty-desc {
+    color: var(--ink-soft);
+}
+
+.chip {
+    min-height: 40px;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+.chip:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+}
+
+/* ---------- 9. REKOMENDASI ---------- */
+.recommend-block {
+    background: var(--gold-bg);
+    border: 1px solid rgba(198, 138, 34, 0.35);
+    border-radius: var(--radius-md);
+}
+
+.recommend-tag {
+    background: var(--white);
+    color: var(--red-deep);
+    border: 1px solid rgba(198, 138, 34, 0.45);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.recommend-tag i {
+    color: var(--gold-ink);
+}
+
+.recommend-title {
+    color: var(--ink);
+}
+
+.recommend-desc {
+    color: var(--ink-soft);
+}
+
+.recommend-refresh {
+    min-height: 40px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(122, 90, 16, 0.35);
+    background: var(--paper);
+    color: var(--red-deep);
+    font-weight: 700;
+}
+
+.recommend-refresh:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+}
+
+/* ---------- 10. PRODUSER (kertas tempel) ---------- */
+.producer-card {
+    background: var(--paper);
+    border: 1px dashed rgba(122, 44, 29, 0.4);
+    border-radius: var(--radius-sm);
+    padding-top: 1.7rem;
+}
+
+.producer-card::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 68px;
+    height: 18px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(198, 138, 34, 0.28);
+    border: 1px solid rgba(198, 138, 34, 0.4);
+    border-radius: 2px;
+}
+
+.producer-card:nth-child(odd) {
+    transform: rotate(-0.45deg);
+}
+
+.producer-card:nth-child(even) {
+    transform: rotate(0.4deg);
+}
+
+.producer-card:hover {
+    transform: rotate(0deg);
+    border-style: solid;
+    border-color: rgba(122, 44, 29, 0.5);
+    box-shadow: var(--shadow-sm);
+}
+
+.producer-avatar {
+    border-color: rgba(122, 44, 29, 0.45);
+    background: var(--gold-bg);
+}
+
+.producer-card h3 {
+    color: var(--ink);
+}
+
+.producer-specialty {
+    color: var(--red);
+    font-weight: 600;
+}
+
+.producer-location,
+.producer-stats {
+    color: var(--ink-soft);
+}
+
+/* ---------- 11. TESTIMONI, PROMO, CTA, FOOTER ---------- */
+.testimonial-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+}
+
+.testimonial-card:hover {
+    border-color: rgba(122, 44, 29, 0.28);
+    box-shadow: var(--shadow-sm);
+}
+
+.testimonial-card blockquote p {
+    color: var(--ink);
+}
+
+.testimonial-meta strong {
+    color: var(--ink);
+}
+
+.testimonial-meta span {
+    color: var(--ink-soft);
+}
+
+.testimonial-meta i {
+    color: var(--success);
+}
+
+.testimonial-avatar {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+}
+
+.score-number {
+    color: var(--red-deep);
+}
+
+.score-meta,
+.testimonial-points li {
+    color: var(--ink-soft);
+}
+
+.promo-ticket {
+    background: var(--paper);
+    border: 1px solid var(--line);
+}
+
+.ticket-body h3,
+.ticket-big {
+    color: var(--red-deep);
+}
+
+.ticket-body p,
+.ticket-unit,
+.ticket-serial {
+    color: var(--ink-soft);
+}
+
+.promo-note {
+    color: var(--ink-soft);
+}
+
+.promo-note a {
+    color: var(--red-deep);
+    font-weight: 700;
+}
+
+.cta {
+    background: var(--red-deep);
+    border-top: 3px solid var(--gold);
+}
+
+.cta-title {
+    color: var(--white);
+}
+
+.cta-list li {
+    color: rgba(255, 255, 255, 0.9);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.cta-list li i {
+    color: var(--gold-light);
+}
+
+.newsletter-field {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.newsletter-field:focus-within {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 0 3px rgba(242, 226, 184, 0.3);
+}
+
+.newsletter-field input {
+    color: var(--white);
+}
+
+.newsletter-field input::placeholder {
+    color: rgba(255, 255, 255, 0.75);
+    opacity: 1;
+}
+
+.newsletter-note {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.site-footer {
+    background: var(--dark);
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.footer-brand p {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-col h4 {
+    color: var(--white);
+    letter-spacing: 0.02em;
+}
+
+.footer-col a {
+    color: rgba(255, 255, 255, 0.84);
+}
+
+.footer-col a:hover {
+    color: var(--gold-light);
+}
+
+.footer-bottom {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.social-links a {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.social-links a:hover {
+    background: var(--red);
+    color: var(--white);
+}
+
+.footer-payments span {
+    color: rgba(255, 255, 255, 0.82);
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- 12. FORM, MODAL, KERANJANG, TOAST ---------- */
+.form-group label,
+.login-form label,
+.upload-label,
+.refund-label {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.input-icon-wrapper input,
+.input-icon-wrapper select,
+.input-icon-wrapper textarea,
+.form-control,
+.newsletter-field input,
+.voucher-box input,
+.refund-textarea,
+.refund-select {
+    min-height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+}
+
+.input-icon-wrapper textarea,
+.refund-textarea {
+    min-height: 84px;
+}
+
+.input-icon-wrapper input:hover,
+.input-icon-wrapper select:hover,
+.input-icon-wrapper textarea:hover,
+.form-control:hover,
+.voucher-box input:hover {
+    border-color: var(--red-light);
+}
+
+.input-icon-wrapper input:focus,
+.input-icon-wrapper select:focus,
+.input-icon-wrapper textarea:focus,
+.form-control:focus,
+.voucher-box input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(163, 61, 41, 0.14);
+    outline: none;
+}
+
+.input-icon-wrapper [aria-invalid="true"],
+.form-control[aria-invalid="true"] {
+    border-color: #B3261E;
+    box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.12);
+}
+
+.input-icon-wrapper > i:first-child,
+.input-icon-wrapper .toggle-password {
+    color: var(--ink-mute);
+    opacity: 1;
+}
+
+.input-icon-wrapper .toggle-password:hover {
+    color: var(--red);
+}
+
+.login-error,
+.review-form-error,
+.refund-error {
+    background: #FDECEA;
+    border: 1px solid #E7B3AD;
+    color: #8C1D16;
+    border-radius: var(--radius-sm);
+}
+
+.modal-overlay {
+    background: rgba(28, 20, 16, 0.58);
+}
+
+.modal-content {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem;
+}
+
+.modal-title {
+    color: var(--ink);
+}
+
+.modal-subtitle {
+    color: var(--ink-soft);
+}
+
+.modal-logo-icon {
+    background: var(--red);
+    color: var(--white);
+}
+
+.modal-logo-text {
+    color: var(--red-deep);
+}
+
+.modal-close {
+    width: 40px;
+    height: 40px;
+    color: var(--ink-soft);
+}
+
+.modal-close:hover {
+    background: var(--red-bg);
+    color: var(--red-deep);
+}
+
+.cart-sidebar {
+    border-left: 1px solid var(--line);
+}
+
+.cart-header {
+    background: var(--red-deep);
+    border-bottom: none;
+}
+
+.cart-header h3,
+.cart-sidebar .cart-header #cartTitle {
+    color: var(--white) !important;
+}
+
+.cart-total {
+    background: var(--gold-bg);
+    border: 1px solid rgba(198, 138, 34, 0.35);
+    border-radius: var(--radius-sm);
+}
+
+.cart-total span:last-child {
+    color: var(--red-deep);
+}
+
+.cart-shipping-hint {
+    color: var(--ink-soft);
+}
+
+.cart-shipping-hint.free {
+    color: var(--success);
+}
+
+.cart-item {
+    border-bottom: 1px solid var(--line);
+}
+
+.cart-item-info h4 {
+    color: var(--ink);
+}
+
+.cart-item-price {
+    color: var(--red);
+}
+
+.qty-btn {
+    background: var(--gold-bg);
+    border: 1px solid rgba(198, 138, 34, 0.3);
+    color: var(--red-deep);
+}
+
+.qty-btn:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+}
+
+.remove-btn {
+    color: var(--red-deep);
+}
+
+.remove-btn:hover {
+    background: var(--red-bg);
+}
+
+.toast {
+    background: var(--ink);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-md);
+}
+
+.toast.success {
+    background: #23553A;
+}
+
+.toast.error {
+    background: #98261C;
+}
+
+.toast.info {
+    background: var(--red-deep);
+}
+
+.back-to-top {
+    background: var(--red);
+    border-radius: var(--radius-sm);
+}
+
+.back-to-top:hover {
+    background: var(--red-deep);
+}
+
+/* Fokus tombol kecil tetap terlihat jelas */
+.wishlist-btn:focus-visible,
+.qty-btn:focus-visible,
+.remove-btn:focus-visible,
+.modal-close:focus-visible,
+.close-cart:focus-visible {
+    outline-offset: 1px;
+}
+
+/* ---------- 13. DASHBOARD PENJUAL ---------- */
+.dash-hero {
+    background: var(--red-deep);
+    background-image:
+        radial-gradient(circle at 88% 18%, rgba(198, 138, 34, 0.22), transparent 46%),
+        radial-gradient(circle at 6% 92%, rgba(255, 255, 255, 0.07), transparent 40%);
+    border: 1px solid rgba(122, 44, 29, 0.4);
+    box-shadow: var(--shadow-md);
+}
+
+.dash-hero-eyebrow {
+    color: var(--gold-light);
+    opacity: 1;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.dash-hero-text p {
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.dash-hero-actions .btn-primary {
+    background: var(--white);
+    color: var(--red-deep);
+    border-color: var(--white);
+}
+
+.dash-hero-actions .btn-primary:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+}
+
+.dash-hero-actions .btn-outline {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: transparent;
+    color: var(--white);
+}
+
+.dash-hero-actions .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.dash-stat {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-xs);
+}
+
+.dash-stat-icon {
+    background: var(--red-bg);
+    color: var(--red-deep);
+    border-radius: var(--radius-sm);
+}
+
+/* Warna statistik diselaraskan ke palet hangat, bukan biru/hijau menyala */
+.dash-stat.is-info .dash-stat-icon {
+    background: #EAF1F5;
+    color: #2F5D7C;
+}
+
+.dash-stat.is-revenue .dash-stat-icon {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.dash-stat.is-warning .dash-stat-icon {
+    background: #FBF0DA;
+    color: #8A5A10;
+}
+
+.dash-stat-num {
+    color: var(--ink);
+}
+
+.dash-stat-label {
+    color: var(--ink-soft);
+}
+
+.dash-panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-xs);
+}
+
+.dash-panel-head h2 {
+    color: var(--ink);
+}
+
+.dash-search {
+    min-height: 42px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+}
+
+.dash-search:focus-within {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(163, 61, 41, 0.12);
+}
+
+.dash-filter {
+    min-height: 42px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+}
+
+.dash-tab {
+    min-height: 38px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-weight: 700;
+}
+
+.dash-tab:hover {
+    border-color: var(--red-light);
+    color: var(--red-deep);
+}
+
+.dash-tab.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+}
+
+.dash-table th {
+    background: var(--red-bg);
+    color: var(--red-deep);
+    font-weight: 700;
+}
+
+.dash-table td,
+.dash-table th {
+    border-bottom: 1px solid var(--line);
+}
+
+.dash-table tbody tr:hover {
+    background: var(--gold-bg);
+}
+
+.dash-empty {
+    color: var(--ink-soft);
+}
+
+.dash-note {
+    color: var(--ink-soft);
+    background: var(--gold-bg);
+    border: 1px dashed rgba(198, 138, 34, 0.4);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.9rem;
+}
+
+.dash-error {
+    background: var(--paper);
+    border: 1px solid var(--red-lightest);
+}
+
+/* ---------- 14. HALAMAN PANDUAN ---------- */
+.page-main {
+    background: var(--white-cream);
+}
+
+.page-block {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xs);
+}
+
+.page-block-title {
+    color: var(--ink);
+    border-bottom-color: var(--line);
+}
+
+.step {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+}
+
+.step-number {
+    background: var(--red);
+    color: var(--white);
+}
+
+.step-content h3 {
+    color: var(--ink);
+}
+
+.step-content > p,
+.step-features li,
+.info-item p {
+    color: var(--ink-soft);
+}
+
+.info-item h3 {
+    color: var(--ink);
+}
+
+.info-item h3 i {
+    color: var(--red);
+}
+
+.faq-item {
+    border-color: var(--line);
+    background: var(--paper);
+}
+
+.faq-item summary {
+    color: var(--ink);
+}
+
+.faq-item summary:hover {
+    color: var(--red-deep);
+}
+
+.faq-answer {
+    color: var(--ink-soft);
+}
+
+/* ---------- 15. RESPONSIF & MOTION ---------- */
+@media (pointer: coarse) {
+    .icon-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .btn,
+    .filter-tab,
+    .chip,
+    .recommend-refresh {
+        min-height: 44px;
+    }
+
+    .wishlist-btn {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-header::before,
+    .page-head::before {
+        margin-bottom: 0.7rem;
+    }
+
+    .hero {
+        padding: 3.25rem 0 3.75rem;
+    }
+
+    .product-image {
+        height: 150px;
+    }
+
+    .product-info h3 {
+        min-height: 2.7em;
+    }
+
+    .products-toolbar {
+        border-radius: var(--radius-md);
+    }
+
+    .footer-col a {
+        min-height: 36px;
+        display: flex;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-tag {
+        font-size: 0.66rem;
+    }
+
+    .product-info {
+        padding: 0.85rem 0.9rem 1rem;
+    }
+
+    .product-price .btn {
+        min-height: 40px;
+    }
+
+    .toast {
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        max-width: none;
+    }
+}
+
+/* Hormati preferensi kontras tinggi pengguna */
+@media (prefers-contrast: more) {
+    :root {
+        --ink-soft: #4A3C34;
+        --line: rgba(36, 27, 22, 0.28);
+        --line-strong: rgba(36, 27, 22, 0.42);
+    }
+
+    .product-card,
+    .producer-card,
+    .dash-panel,
+    .testimonial-card,
+    .page-block {
+        border-width: 2px;
+    }
+}
+
+/* Hormati preferensi animasi minim */
+@media (prefers-reduced-motion: reduce) {
+    .logo-icon,
+    .producer-card,
+    .product-card,
+    .wishlist-btn,
+    .btn {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .producer-card:nth-child(odd),
+    .producer-card:nth-child(even) {
+        transform: none;
+    }
+}
+
+/* ---------- 16. CETAK ---------- */
+@media print {
+    .site-header,
+    .promo-bar,
+    .wa-float,
+    .back-to-top,
+    .toast,
+    .cart-sidebar,
+    .cart-overlay,
+    .modal-overlay,
+    .newsletter-form,
+    .hero-visual {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+        color: #000;
+    }
+
+    .product-card,
+    .dash-panel,
+    .page-block {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+
+/* ---------- 17. CHECKOUT PER PENJUAL ---------- */
+.order-seller-group {
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 0.85rem;
+    margin-bottom: 0.7rem;
+}
+
+.order-seller-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-bottom: 0.45rem;
+    margin-bottom: 0.35rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.order-seller-head i {
+    color: var(--red);
+    margin-right: 0.3rem;
+}
+
+.order-seller-head > span:last-child {
+    font-weight: 500;
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
+
+.order-seller-totals {
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1px dashed var(--line);
+}
+
+.order-seller-totals .order-total-row {
+    font-size: 0.78rem;
+}
+
+.success-order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0.45rem 0;
+}
+
+.success-order-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.45rem 0.55rem;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+}
+
+.success-order-row strong {
+    color: var(--ink);
+}
+
+.success-order-row small {
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+}
+
+.history-seller {
+    color: var(--red-deep);
+    font-weight: 600;
+}
+
+/* ---------- 18. FOTO ULASAN ---------- */
+.review-photo-field {
+    margin-top: 0.75rem;
+}
+
+.review-photo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.review-photo-head i {
+    color: var(--red);
+    margin-right: 0.25rem;
+}
+
+.review-photo-head small,
+.review-photo-limit {
+    font-weight: 500;
+    font-size: 0.66rem;
+    color: var(--ink-soft);
+}
+
+.review-photo-drop {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 102px;
+    padding: 0.75rem;
+    border: 1.5px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.review-photo-drop:hover,
+.review-photo-drop:focus-visible,
+.review-photo-drop.is-dragover {
+    border-color: var(--red);
+    background: var(--red-bg);
+}
+
+.review-photo-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+}
+
+.review-photo-empty i {
+    font-size: 1.45rem;
+    color: var(--red);
+    margin-bottom: 0.15rem;
+}
+
+.review-photo-empty strong {
+    color: var(--ink);
+    font-size: 0.78rem;
+}
+
+.review-photo-preview {
+    position: relative;
+    width: 100%;
+}
+
+.review-photo-preview img {
+    display: block;
+    width: 100%;
+    max-height: 230px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
+
+.review-photo-remove {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(36, 27, 22, 0.72);
+    color: var(--white);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.review-photo-remove:hover,
+.review-photo-remove:focus-visible {
+    background: var(--red-deep);
+}
+
+.review-photo-error {
+    margin: 0.35rem 0 0;
+    font-size: 0.7rem;
+    color: var(--danger);
+}
+
+.review-photo-thumb {
+    display: block;
+    width: 78px;
+    height: 78px;
+    margin: 0.55rem 0 0 48px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--white);
+    cursor: zoom-in;
+}
+
+.review-photo-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.review-photo-thumb:hover img,
+.review-photo-thumb:focus-visible img {
+    transform: scale(1.05);
+}
+
+.review-photo-modal {
+    padding: 1.25rem;
+}
+
+.review-photo-backdrop {
+    position: absolute;
+    inset: 0;
+    border: none;
+    background: transparent;
+    cursor: zoom-out;
+}
+
+.review-photo-figure {
+    position: relative;
+    z-index: 1;
+    max-width: min(92vw, 760px);
+    max-height: 88vh;
+    margin: 0;
+    padding: 0.6rem;
+    border-radius: var(--radius-md);
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+}
+
+.review-photo-figure img {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+}
+
+.review-photo-figure figcaption {
+    padding-top: 0.5rem;
+    text-align: center;
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+}
+
+.review-photo-close {
+    position: absolute;
+    top: -0.55rem;
+    right: -0.55rem;
+    background: var(--white);
+    box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 640px) {
+    .review-photo-thumb {
+        margin-left: 0;
+    }
+
+    .review-photo-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+}
+
+/* ---------- 18b. FOTO ULASAN: KAMERA, GALERI, ALASAN MANUSIAWI ---------- */
+.review-photo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.review-photo-pick {
+    flex: 1 1 145px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.8rem;
+    border: 1.5px dashed var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.review-photo-pick i {
+    color: var(--red);
+    font-size: 0.85rem;
+}
+
+.review-photo-pick:hover,
+.review-photo-pick:focus-visible {
+    border-color: var(--red);
+    background: var(--red-bg);
+    color: var(--red-deep);
+    outline: none;
+}
+
+.review-photo-pick:disabled,
+.review-photo-pick.is-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-style: solid;
+}
+
+.review-photo-field.is-dragover .review-photo-empty,
+.review-photo-field.is-dragover .review-photo-grid {
+    outline: 2px dashed var(--red);
+    outline-offset: 3px;
+    border-radius: var(--radius-md);
+}
+
+.review-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.15rem;
+}
+
+.review-photo-grid[hidden],
+.review-photo-empty[hidden] {
+    display: none;
+}
+
+.review-photo-tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--white);
+    cursor: zoom-in;
+}
+
+.review-photo-tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.review-photo-tile:hover img,
+.review-photo-tile:focus-within img {
+    transform: scale(1.04);
+}
+
+.review-photo-badge {
+    position: absolute;
+    left: 0.35rem;
+    bottom: 0.35rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: rgba(36, 27, 22, 0.72);
+    color: var(--white);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+}
+
+.review-photo-tile .review-photo-remove {
+    top: 0.3rem;
+    right: 0.3rem;
+    width: 26px;
+    height: 26px;
+    font-size: 0.7rem;
+}
+
+.review-photo-empty {
+    padding: 0.8rem;
+    border: 1.5px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--white);
+}
+
+.review-photo-empty strong {
+    font-size: 0.78rem;
+}
+
+/* Ringkasan & catatan algoritma */
+.review-summary-stats {
+    margin: 0.15rem 0 0;
+    font-size: 0.62rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.review-algorithm-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin: -0.35rem 0 0.9rem;
+    font-size: 0.66rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.review-algorithm-note i {
+    margin-top: 0.12rem;
+    color: var(--gold);
+}
+
+/* Mikro-salinan bintang */
+.review-rating-hint {
+    margin: -0.35rem 0 0.6rem;
+    font-size: 0.7rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+}
+
+/* Tombol urutan daftar ulasan */
+.review-sort {
+    display: inline-flex;
+    gap: 0.1rem;
+    padding: 0.15rem;
+    border-radius: 999px;
+    background: var(--red-bg);
+}
+
+.review-sort-btn {
+    border: none;
+    background: none;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.review-sort-btn:hover,
+.review-sort-btn:focus-visible {
+    color: var(--red-deep);
+    outline: none;
+}
+
+.review-sort-btn.active {
+    background: var(--white);
+    color: var(--red-deep);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Galeri foto di daftar ulasan */
+.review-gallery {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.4rem;
+    margin: 0.55rem 0 0 48px;
+}
+
+.review-gallery .review-photo-thumb {
+    width: 72px;
+    height: 72px;
+    margin: 0;
+    border-radius: var(--radius-sm);
+}
+
+.review-gallery-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--gold-bg);
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+/* Navigasi modal foto */
+.review-photo-figure figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.review-photo-index {
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+}
+
+.review-photo-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.review-photo-nav.prev {
+    left: 0.35rem;
+}
+
+.review-photo-nav.next {
+    right: 0.35rem;
+}
+
+.review-photo-nav:hover,
+.review-photo-nav:focus-visible {
+    background: var(--red-bg);
+    color: var(--red-deep);
+    outline: none;
+}
+
+@media (max-width: 640px) {
+    .review-photo-actions {
+        gap: 0.4rem;
+    }
+
+    .review-photo-pick {
+        flex: 1 1 0;
+        padding: 0.55rem 0.5rem;
+        font-size: 0.72rem;
+    }
+
+    .review-gallery {
+        margin-left: 0;
+    }
+
+    .review-sort {
+        align-self: flex-start;
+    }
+
+    .review-head {
+        flex-wrap: wrap;
+    }
+}
+
+.review-photo-empty[role="button"] {
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.review-photo-empty[role="button"]:hover,
+.review-photo-empty[role="button"]:focus-visible {
+    border-color: var(--red);
+    background: var(--red-bg);
+    outline: none;
+}
+
+.review-photo-empty[role="button"]:focus-visible {
+    box-shadow: 0 0 0 3px var(--red-lightest);
+}

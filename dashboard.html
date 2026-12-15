@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Penjual â€” KueKu</title>
+    <meta name="description" content="Dashboard penjual KueKu: kelola produk, stok, dan pesanan masuk." />
+    <meta name="theme-color" content="#A33D29" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23B4462F'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia' font-size='28' font-weight='700' fill='%23FAF6EC'%3EKK%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/polish.css" />
+    <link rel="stylesheet" href="css/marketing.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+    <link rel="stylesheet" href="css/widgets.css" />
+    <link rel="stylesheet" href="css/accessibility.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/refine.css?v=2026-01" />
+</head>
+<body>
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+    <noscript>
+        <div class="noscript-banner" role="alert">
+            Dashboard butuh JavaScript untuk memuat produk dan pesanan. Aktifkan JavaScript, lalu muat ulang halaman.
+        </div>
+    </noscript>
+
+    <header class="site-header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" aria-label="KueKu â€” beranda">
+                <span class="logo-icon" aria-hidden="true">KK</span>
+                <span class="logo-text">KueKu</span>
+            </a>
+            <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+                <a href="index.html">Beranda</a>
+                <a href="index.html#products">Produk</a>
+                <a href="dashboard.html" aria-current="page">Dashboard</a>
+                <a href="panduan.html">Panduan</a>
+                <a href="index.html#contact">Kontak</a>
+            </nav>
+            <div class="header-actions">
+                <button type="button" class="icon-btn cart-btn" id="cartToggle" aria-label="Buka keranjang belanja" aria-expanded="false" aria-controls="cartSidebar">
+                    <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+                    <span class="cart-badge" id="cartCount" aria-hidden="true">0</span>
+                </button>
+                <button type="button" class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="dash-page">
+        <div class="container">
+            <div class="dash-page-head">
+                <div>
+                    <span class="section-tag">Penjual</span>
+                    <h1>Dashboard</h1>
+                    <p>Kelola produk, pantau stok, dan lihat pesanan masuk.</p>
+                </div>
+                <div class="dash-page-actions">
+                    <a href="index.html" class="btn btn-outline"><i class="fas fa-store" aria-hidden="true"></i> Lihat Toko</a>
+                    <button type="button" class="btn btn-primary" onclick="openUploadModal()">
+                        <i class="fas fa-plus" aria-hidden="true"></i> Upload Produk
+                    </button>
+                </div>
+            </div>
+
+            <div id="sellerDashBody" aria-live="polite" aria-busy="true">
+                <div class="dash-panel">
+                    <p class="dash-empty"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Memuat dashboardâ€¦</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 KueKu â€” Dashboard Penjual.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART SIDEBAR -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true"></div>
+    <aside class="cart-sidebar" id="cartSidebar" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-header">
+            <h3 id="cartTitle"><i class="fas fa-shopping-cart" aria-hidden="true"></i> Keranjang Belanja</h3>
+            <button type="button" class="close-cart" id="closeCart" aria-label="Tutup keranjang">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-basket" aria-hidden="true"></i>
+                <p>Keranjangmu masih kosong</p>
+                <span>Yuk, pilih kue tradisional favoritmu!</span>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">Rp 0</span>
+            </div>
+            <p class="cart-shipping-hint" id="cartShippingHint"><i class="fas fa-truck" aria-hidden="true"></i> Gratis ongkir per toko min. 3 item</p>
+            <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">
+                <i class="fas fa-credit-card" aria-hidden="true"></i> Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-content login-modal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+            <div class="modal-header">
+                <div class="modal-brand">
+                    <span class="modal-logo-icon" aria-hidden="true">KK</span>
+                    <span class="modal-logo-text">KueKu</span>
+                </div>
+                <button type="button" class="modal-close" onclick="closeLoginModal()" aria-label="Tutup dialog masuk">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <h2 class="modal-title" id="loginModalTitle">Masuk ke Dashboard</h2>
+            <p class="modal-subtitle">Gunakan akun penjual (produser)</p>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginEmail">Alamat Email</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <input type="email" id="loginEmail" placeholder="nama@email.com" autocomplete="username" required />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                        <input type="password" id="loginPassword" placeholder="Masukkan password" autocomplete="current-password" required />
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility()" aria-label="Tampilkan atau sembunyikan password">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="login-options-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe" />
+                        <span>Ingat saya</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full login-submit">
+                    <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Masuk
+                </button>
+                <p class="login-register-text">
+                    Belum punya akun? <a href="#" onclick="showRegisterForm();return false;">Daftar sebagai penjual</a>
+                </p>
+            </form>
+            <div id="loginError" class="login-error" role="alert" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- REGISTER MODAL -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-content login-modal" role="dialog" aria-modal="true" aria-label="Daftar akun baru">
+            <div class="modal-header">
+                <div class="modal-brand">
+                    <span class="modal-logo-icon" aria-hidden="true">KK</span>
+                    <span class="modal-logo-text">KueKu</span>
+                </div>
+                <button type="button" class="modal-close" onclick="closeRegisterModal()" aria-label="Tutup dialog pendaftaran">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div id="registerStep1">
+                <h2 class="modal-title">Daftar Akun Baru</h2>
+                <p class="modal-subtitle">Pilih apakah Anda ingin berbelanja atau berjualan</p>
+                <div class="role-selection" role="group" aria-label="Pilih peran akun">
+                    <button type="button" class="role-card" onclick="selectRegisterRole('buyer')">
+                        <div class="role-icon" aria-hidden="true"><i class="fas fa-shopping-cart"></i></div>
+                        <span class="role-title">Saya Pembeli</span>
+                        <p>Beli kue tradisional dari produsen terpercaya</p>
+                        <span class="role-check" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+                    </button>
+                    <button type="button" class="role-card" onclick="selectRegisterRole('producer')">
+                        <div class="role-icon" aria-hidden="true"><i class="fas fa-utensils"></i></div>
+                        <span class="role-title">Saya Penjual</span>
+                        <p>Jual kue buatan sendiri dan kelola pesanan</p>
+                        <span class="role-check" aria-hidden="true"><i class="fas fa-check-circle"></i></span>
+                    </button>
+                </div>
+            </div>
+            <div id="registerStep2" style="display:none;">
+                <div class="register-role-badge" id="registerRoleBadge"></div>
+                <form id="registerForm" class="login-form">
+                    <div class="form-group">
+                        <label for="registerName">Nama Lengkap</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-user" aria-hidden="true"></i>
+                            <input type="text" id="registerName" placeholder="Nama lengkap" autocomplete="name" required />
+                        </div>
+                    </div>
+                    <div class="form-group" id="registerProducerGroup" style="display:none;">
+                        <label for="registerProducerName">Nama Toko / Produsen</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-store" aria-hidden="true"></i>
+                            <input type="text" id="registerProducerName" placeholder="Contoh: Kue Bu Siti" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Alamat Email</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <input type="email" id="registerEmail" placeholder="nama@email.com" autocomplete="username" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <input type="password" id="registerPassword" placeholder="Minimal 6 karakter" autocomplete="new-password" required minlength="6" />
+                            <button type="button" class="toggle-password" onclick="toggleRegisterPasswordVisibility()" aria-label="Tampilkan atau sembunyikan password">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Konfirmasi Password</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-lock" aria-hidden="true"></i>
+                            <input type="password" id="registerConfirmPassword" placeholder="Konfirmasi password" autocomplete="new-password" required />
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full login-submit">
+                        <i class="fas fa-user-plus" aria-hidden="true"></i> Daftar
+                    </button>
+                    <p class="login-register-text">
+                        Sudah punya akun? <a href="#" onclick="showLoginForm();return false;">Masuk</a>
+                    </p>
+                    <p class="login-register-text" style="margin-top:0.3rem;">
+                        <a href="#" onclick="backToRoleSelection();return false;"><i class="fas fa-arrow-left" aria-hidden="true"></i> Kembali pilih role</a>
+                    </p>
+                </form>
+            </div>
+            <div id="registerError" class="login-error" role="alert" style="display:none;"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div class="modal-overlay" id="productDetailModal">
+        <div class="modal-content product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="productDetailTitle">
+            <div class="modal-header">
+                <div class="modal-brand">
+                    <span class="modal-logo-icon" aria-hidden="true">KK</span>
+                    <span class="modal-logo-text" id="productDetailTitle">Detail Produk</span>
+                </div>
+                <button type="button" class="modal-close" onclick="closeProductDetail()" aria-label="Tutup detail produk">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div id="productDetailBody"></div>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL (checkout dari keranjang dashboard) -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-content payment-modal" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+            <div class="modal-header">
+                <div class="modal-brand">
+                    <span class="modal-logo-icon" aria-hidden="true">KK</span>
+                    <span class="modal-logo-text" id="paymentModalTitle">Pembayaran</span>
+                </div>
+                <button type="button" class="modal-close" onclick="closePaymentModal()" aria-label="Tutup dialog pembayaran">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div id="paymentStep1">
+                <h3 class="payment-section-title"><i class="fas fa-receipt" aria-hidden="true"></i> Ringkasan Pesanan</h3>
+                <div class="order-summary" id="paymentOrderSummary"></div>
+
+                <h3 class="payment-section-title"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Alamat Pengiriman</h3>
+                <div class="address-form">
+                    <div class="address-grid">
+                        <div class="form-group">
+                            <label for="shipName">Nama Penerima</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-user" aria-hidden="true"></i>
+                                <input type="text" id="shipName" placeholder="Nama penerima" autocomplete="name" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="shipPhone">No. HP</label>
+                            <div class="input-icon-wrapper">
+                                <i class="fas fa-phone" aria-hidden="true"></i>
+                                <input type="tel" id="shipPhone" placeholder="08xx xxxx xxxx" autocomplete="tel" inputmode="tel" required />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="shipAddress">Alamat Lengkap</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-home" aria-hidden="true"></i>
+                            <textarea id="shipAddress" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="shipCity">Kecamatan / Kota</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-map" aria-hidden="true"></i>
+                            <input type="text" id="shipCity" placeholder="Contoh: Tebet, Jakarta Selatan" autocomplete="address-level2" required />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="shipNote">Catatan untuk Kurir <span class="label-optional">(opsional)</span></label>
+                        <div class="input-icon-wrapper">
+                            <i class="fas fa-sticky-note" aria-hidden="true"></i>
+                            <input type="text" id="shipNote" placeholder="Contoh: titip ke pos satpam" />
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="payment-section-title"><i class="fas fa-ticket-alt" aria-hidden="true"></i> Voucher / Kode Promo</h3>
+                <div class="voucher-box">
+                    <label class="sr-only" for="voucherInput">Kode voucher</label>
+                    <input type="text" id="voucherInput" placeholder="Masukkan kode voucher" autocomplete="off" />
+                    <button type="button" class="btn btn-outline" id="voucherBtn" onclick="applyVoucher()">Pakai</button>
+                </div>
+                <div class="voucher-hint" id="voucherHint">
+                    <i class="fas fa-ticket-alt" aria-hidden="true"></i> Punya kode promo? Isi kolom voucher lalu klik Pakai.
+                </div>
+                <div class="voucher-applied" id="voucherApplied" style="display:none;"></div>
+
+                <h3 class="payment-section-title"><i class="fas fa-wallet" aria-hidden="true"></i> Pilih Metode Pembayaran</h3>
+                <div class="payment-methods" id="paymentMethods" role="group" aria-label="Metode pembayaran">
+                    <button type="button" class="payment-method active" data-method="bca" aria-pressed="true" onclick="selectPaymentMethod('bca')">
+                        <i class="fas fa-university" aria-hidden="true"></i>
+                        <span>BCA</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="mandiri" aria-pressed="false" onclick="selectPaymentMethod('mandiri')">
+                        <i class="fas fa-university" aria-hidden="true"></i>
+                        <span>Mandiri</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="bri" aria-pressed="false" onclick="selectPaymentMethod('bri')">
+                        <i class="fas fa-university" aria-hidden="true"></i>
+                        <span>BRI</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="bni" aria-pressed="false" onclick="selectPaymentMethod('bni')">
+                        <i class="fas fa-university" aria-hidden="true"></i>
+                        <span>BNI</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="gopay" aria-pressed="false" onclick="selectPaymentMethod('gopay')">
+                        <i class="fab fa-google-pay" aria-hidden="true"></i>
+                        <span>GoPay</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="ovo" aria-pressed="false" onclick="selectPaymentMethod('ovo')">
+                        <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                        <span>OVO</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="dana" aria-pressed="false" onclick="selectPaymentMethod('dana')">
+                        <i class="fas fa-wallet" aria-hidden="true"></i>
+                        <span>Dana</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="qris" aria-pressed="false" onclick="selectPaymentMethod('qris')">
+                        <i class="fas fa-qrcode" aria-hidden="true"></i>
+                        <span>QRIS</span>
+                    </button>
+                    <button type="button" class="payment-method" data-method="cod" aria-pressed="false" onclick="selectPaymentMethod('cod')">
+                        <i class="fas fa-money-bill-wave" aria-hidden="true"></i>
+                        <span>COD</span>
+                    </button>
+                </div>
+
+                <div class="payment-instructions" id="paymentInstructions" aria-live="polite"></div>
+
+                <div class="payment-actions">
+                    <button type="button" class="btn btn-primary btn-full" id="confirmPaymentBtn" onclick="confirmPayment()">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i> Konfirmasi Pembayaran
+                    </button>
+                    <button type="button" class="cancel-payment-link" onclick="closePaymentModal()">Batalkan Pesanan</button>
+                </div>
+            </div>
+
+            <div id="paymentStep2" style="display:none;">
+                <div class="payment-status-container" role="status" aria-live="polite">
+                    <div class="payment-status-icon" id="paymentStatusIcon" aria-hidden="true">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <h3 id="paymentStatusTitle">Memproses Pembayaran...</h3>
+                    <p id="paymentStatusDesc">Mohon tunggu sebentar</p>
+                    <div class="payment-status-detail" id="paymentStatusDetail"></div>
+                    <button type="button" class="btn btn-primary" id="paymentDoneBtn" onclick="closePaymentModal()" style="display:none;">
+                        <i class="fas fa-check" aria-hidden="true"></i> Selesai
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/core.js" defer></script>
+    <script src="js/algorithms.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/reviews.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+    <script src="js/help.js" defer></script>
+    <script src="js/marketing.js" defer></script>
+    <script src="js/seller.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>

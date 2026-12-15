@@ -1,0 +1,21 @@
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# File upload runtime (gambar produk & ulasan yang diunggah pengguna)
+img/products/uploads/*
+img/reviews/uploads/*
+!img/products/uploads/.htaccess
+!img/reviews/uploads/.htaccess
+!img/products/uploads/.gitkeep
+!img/reviews/uploads/.gitkeep
+
+# Berkas sementara
+*.tmp
+*.bak
